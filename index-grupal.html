@@ -1333,7 +1333,7 @@ const MASTER_SYNC_SEQUENCE_KEY="golf-score-card-guatemala-master-sync-sequence-v
 const ACCOUNT_REMEMBER_KEY="golf-score-card-guatemala-account-remember-v1";
 const JR910_PREVIEW=new URLSearchParams(location.search).get("jr910_preview")==="1";
 const JR910_PREVIEW_ID=(new URLSearchParams(location.search).get("jr910_preview_id")||"san-isidro-jr910-mateo").replace(/[^a-z0-9_-]/gi,"").slice(0,64);
-const JR910_PREVIEW_STORAGE_KEY=`gscg-gt-preview-round-v1:${JR910_PREVIEW_ID}`;
+const JR910_PREVIEW_STORAGE_KEY=`gscg-gt-preview-round-v1:${JR910_PREVIEW_ID}`; const JR910_PREVIEW_BACKUP_KEY=`${JR910_PREVIEW_STORAGE_KEY}:backup`;
 const COURSE_CATALOG={
   pulte:{name:"El Pulté",displayName:"EL PULTÉ GOLF",configured:true,weatherLocation:"El Pulté Golf, Guatemala",weatherCoordinates:{latitude:14.6164777,longitude:-90.4210559}},
   country_club:{name:"Country Club",displayName:"GUATEMALA COUNTRY CLUB",configured:true,weatherLocation:"Guatemala Country Club, Guatemala",weatherCoordinates:{latitude:14.6166459,longitude:-90.5650996}},
@@ -1581,7 +1581,7 @@ function latestStoredRound(modeHint){
   return null;
 }
 function loadRound(){
-  if(JR910_PREVIEW)return readStoredRound(JR910_PREVIEW_STORAGE_KEY)||blankRound();
+  if(JR910_PREVIEW){const primary=readStoredRound(JR910_PREVIEW_STORAGE_KEY),backup=readStoredRound(JR910_PREVIEW_BACKUP_KEY),candidates=[primary,backup].filter(value=>isRecoverableStoredRound(value)).sort((a,b)=>(new Date(b.updatedAt||b.createdAt||0).getTime()||0)-(new Date(a.updatedAt||a.createdAt||0).getTime()||0));return candidates[0]||primary||backup||blankRound()}
   const canonical=readStoredRound(ACTIVE_ROUND_KEY);
   if(isRecoverableStoredRound(canonical))return canonical;
   try{if(localStorage.getItem(PRINCIPAL_RESET_KEY)==="1")return blankRound()}catch{}
@@ -1615,7 +1615,7 @@ function persist(){
   syncSideGameResults();
   round.updatedAt=new Date().toISOString();
   const payload=JSON.stringify(round);
-  if(JR910_PREVIEW){try{localStorage.setItem(JR910_PREVIEW_STORAGE_KEY,payload);return true}catch(error){console.error("No se pudo persistir la tarjeta previa:",error);return false}}
+  if(JR910_PREVIEW){try{localStorage.setItem(JR910_PREVIEW_STORAGE_KEY,payload);localStorage.setItem(JR910_PREVIEW_BACKUP_KEY,payload);return true}catch(error){console.error("No se pudo persistir la tarjeta previa:",error);return false}}
   try{
     if(demoControlManual){localStorage.setItem(DEMO_CONTROL_MANUAL_KEY,payload);archiveRoundSnapshot(round);return true}
     if(isRecoverableStoredRound(round)){localStorage.removeItem(PRINCIPAL_RESET_KEY);localStorage.setItem(ACTIVE_ROUND_KEY,payload)}
@@ -3400,7 +3400,7 @@ function openNewRoundDraft(){
   // de inmediato jugadores, scores y hoyo activo antes de volver a REGISTRO.
   if(round.configured){persist();archiveRoundSnapshot(round)}
   ;
-  for(const key of [ACTIVE_ROUND_KEY,STORAGE_KEY,STORAGE_BACKUP_KEY,MATCH_PLAY_ACTIVE_KEY,FOUR_BALL_ACTIVE_KEY,STABLEFORD_ACTIVE_KEY]){try{localStorage.removeItem(key)}catch{}}
+  for(const key of [ACTIVE_ROUND_KEY,STORAGE_KEY,STORAGE_BACKUP_KEY,MATCH_PLAY_ACTIVE_KEY,FOUR_BALL_ACTIVE_KEY,STABLEFORD_ACTIVE_KEY,...(JR910_PREVIEW?[JR910_PREVIEW_STORAGE_KEY,JR910_PREVIEW_BACKUP_KEY]:[])]){try{localStorage.removeItem(key)}catch{}}
   try{localStorage.setItem(PRINCIPAL_RESET_KEY,"1")}catch{}
   clearDraftState();
   round=blankRound();
