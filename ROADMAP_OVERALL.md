@@ -621,3 +621,5 @@ El **24 de agosto de 2026** se auditan todas las pantallas y rutas desde la base
 - `test-v290-brand-icons-cleanup.mjs`: instrucción General actualizada al tope de cuatro; Stableford conserva su guía independiente de seis.
 
 - La guía Four Ball del registro general muestra solo VERDE (1–2) y ORO (3–4); no anuncia jugadores 5–6 como opciones nuevas.
+
+- Registro actualizado: `test-v262-provisional-optional-profile.mjs` valida cuatro espacios de alta general; Stableford conserva su flujo de seis.
