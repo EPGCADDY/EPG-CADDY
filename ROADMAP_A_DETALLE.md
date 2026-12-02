@@ -675,3 +675,5 @@ Solicitud: **24 de agosto de 2026**. Alcance: hacer que el registro Stableford u
 - `test-v263-compact-players-back-button.mjs`: General bloquea la quinta alta; Stableford conserva la sexta y el botón ATRÁS no altera los scores.
 
 - V407-R8-JR910: Preview de Guatemala con San Isidro, cuatro espacios precargados (Mateo Castillo y tres vacíos), categoría y etiqueta de marcas JR 9–10; las yardas usan el juego Plateado existente.
+
+- JR910-CIERRE-2026-12-02: registro conjunto en esta versión del Preview; San Isidro, cuatro plazas, Mateo Castillo y categoría/marcas JR 9–10.

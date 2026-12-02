@@ -645,3 +645,5 @@ El **24 de agosto de 2026** se auditan todas las pantallas y rutas desde la base
 - `test-v263-compact-players-back-button.mjs`: General bloquea la quinta alta; Stableford conserva la sexta y el botón ATRÁS no altera los scores.
 
 - V407-R8-JR910: enlace de Preview limitado a 4 jugadores y precargado para San Isidro, Jr 9–10, Mateo Castillo más tres espacios vacíos; etiqueta JR 9–10 enlazada al set Plateado vigente.
+
+- JR910-CIERRE-2026-12-02: enlace de Preview con San Isidro, cuatro plazas, Mateo Castillo y categoría/marcas JR 9–10.
