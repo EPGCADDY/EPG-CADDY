@@ -633,3 +633,5 @@ El **24 de agosto de 2026** se auditan todas las pantallas y rutas desde la base
 - Pruebas alineadas: alta general hasta cuatro; Stableford conserva sus seis casillas de jugadores.
 
 - `test-stableford-clean-roster-history.mjs` cubre cuatro casillas generales y conserva las seis casillas independientes de Stableford.
+
+- `test-stableford-ui.mjs` verifica cuatro plazas en el registro general; el formulario Stableford mantiene su flujo independiente.

@@ -663,3 +663,5 @@ Solicitud: **24 de agosto de 2026**. Alcance: hacer que el registro Stableford u
 - Pruebas alineadas: alta general hasta cuatro; Stableford conserva sus seis casillas de jugadores.
 
 - `test-stableford-clean-roster-history.mjs` cubre cuatro casillas generales y conserva las seis casillas independientes de Stableford.
+
+- `test-stableford-ui.mjs` verifica cuatro plazas en el registro general; el formulario Stableford mantiene su flujo independiente.
