@@ -125,12 +125,43 @@
     return `<section class="score-half stroke-half"><h2>${label} · HOYOS ${from}–${to}</h2><div class="table-wrap"><table><thead><tr><th>JUGADOR</th><th>MARCAS</th><th>HCP</th>${holes.map(h=>`<th>${h}</th>`).join("")}<th>GROSS</th><th>HDCP</th><th>NETO</th><th>+/-</th></tr></thead><tbody><tr class="par-row"><th>PAR</th><td></td><td></td>${parValues.map(v=>`<td>${v}</td>`).join("")}<td></td><td></td><td></td><td></td></tr>${rows}</tbody></table></div></section>`;
   }
 
-  function globalCard(snapshot){
-    if(snapshot.holesPlayed?.length===9)return shell("Tarjeta Global · 9 hoyos",snapshot,strokeHalf(snapshot,snapshot.holesPlayed[0],snapshot.holesPlayed[8],"VUELTA DE 9 HOYOS"));
-    return shell(snapshot.version>1?"Tarjeta Global corregida":"Tarjeta Global",snapshot,`${strokeHalf(snapshot,1,9,"PRIMERA VUELTA")}${strokeHalf(snapshot,10,18,"SEGUNDA VUELTA")}`);
+function previewStrokeHalf(snapshot,from,to,label){
+    const holes=Array.from({length:to-from+1},(_,i)=>from+i);
+    const active=Array.isArray(snapshot.holesPlayed)&&snapshot.holesPlayed.length?snapshot.holesPlayed:Array.from({length:18},(_,i)=>i+1);
+    const parValues=holes.map(h=>{const s=snapshot.players?.map(p=>p.holes?.[h]).find(Boolean);return Number.isFinite(Number(s?.par))?Number(s.par):"—"});
+    const diffThrough=(player,hole)=>{const played=active.filter(h=>h<=hole),scores=played.map(h=>player.holes?.[h]).filter(s=>s&&Number.isInteger(s.gross)&&Number.isInteger(s.par));return scores.length?scores.reduce((total,s)=>total+s.gross-s.par,0):null};
+    const resultCell=(player,hole)=>{const score=player.holes?.[hole];if(!score)return"";if(String(score.status||"").toLowerCase()==="x")return"X";const diff=diffThrough(player,hole);if(diff===null)return"";return diff===0?"—":rel(diff)};
+    const resultClass=(player,hole)=>{const diff=diffThrough(player,hole);return diff===null?"":diff<0?"under":diff>0?"over":"even"};
+    const rows=snapshot.players.map(player=>{
+      const scores=holes.map(h=>player.holes?.[h]),recorded=scores.filter(s=>s&&Number.isInteger(s.gross));
+      const gross=recorded.reduce((n,s)=>n+s.gross,0),finalDiff=diffThrough(player,to),tee=esc(playerTeeLabel(player));
+      const scoreCells=scores.map(score=>`<td>${score?(String(score.status||"").toLowerCase()==="x"?"X":String(score.gross)):"—"}</td>`).join("");
+      const resultCells=holes.map(h=>`<td class="${resultClass(player,h)}">${resultCell(player,h)}</td>`).join("");
+      const finalLabel=finalDiff===null?"—":finalDiff===0?"—":rel(finalDiff),finalClass=finalDiff===null?"":finalDiff<0?"under":finalDiff>0?"over":"even";
+      return `<tr><td rowspan="2">${playerNameWithCategory(player)}</td><td>${tee}</td>${scoreCells}<td>${recorded.length?gross:"—"}</td><td></td></tr><tr><td class="concept" style="color:#31ff00;font-weight:900">+/- ACUMULADO</td>${resultCells}<td></td><td class="${finalClass}">${finalLabel}</td></tr>`;
+    }).join("");
+    return `<section class="score-half stroke-half"><h2>${label} · HOYOS ${from}–${to}</h2><div class="table-wrap"><table><thead><tr><th>JUGADOR</th><th>MARCAS</th>${holes.map(h=>`<th>${h}</th>`).join("")}<th>SCORE</th><th>RESULTADO</th></tr></thead><tbody><tr class="par-row"><th>PAR</th><td></td>${parValues.map(v=>`<td>${v}</td>`).join("")}<td></td><td></td></tr>${rows}</tbody></table></div></section>`;
+  }
+
+  function previewPersonalCard(snapshot,player){
+    const active=Array.isArray(snapshot.holesPlayed)&&snapshot.holesPlayed.length?snapshot.holesPlayed:Array.from({length:18},(_,i)=>i+1);
+    const parValues=active.map(h=>player.holes?.[h]?.par??"—");
+    const scoreValues=active.map(h=>{const s=player.holes?.[h];return s?(String(s.status||"").toLowerCase()==="x"?"X":String(s.gross)):"—"});
+    const diffThrough=hole=>{const scores=active.filter(h=>h<=hole).map(h=>player.holes?.[h]).filter(s=>s&&Number.isInteger(s.gross)&&Number.isInteger(s.par));return scores.length?scores.reduce((total,s)=>total+s.gross-s.par,0):null};
+    const results=active.map(h=>{const s=player.holes?.[h];if(!s)return"";if(String(s.status||"").toLowerCase()==="x")return"X";const diff=diffThrough(h);return diff===null?"":diff===0?"—":rel(diff)});
+    const finalDiff=diffThrough(active.at(-1)||18),finalLabel=finalDiff===null?"—":finalDiff===0?"—":rel(finalDiff),gross=active.map(h=>player.holes?.[h]).filter(s=>s&&Number.isInteger(s.gross)).reduce((n,s)=>n+s.gross,0);
+    const line=`<div class="table-wrap"><table><thead><tr><th>HOYO</th>${active.map(h=>`<th>${h}</th>`).join("")}<th>SCORE</th></tr></thead><tbody><tr class="par-row"><th>PAR</th>${parValues.map(v=>`<td>${v}</td>`).join("")}<td></td></tr><tr><th>SCORE</th>${scoreValues.map(v=>`<td>${v}</td>`).join("")}<td>${gross||"—"}</td></tr><tr><th>+/- ACUMULADO</th>${results.map((v,i)=>`<td class="${diffThrough(active[i])===null?"":diffThrough(active[i])<0?"under":diffThrough(active[i])>0?"over":"even"}">${v}</td>`).join("")}<td>${finalLabel}</td></tr></tbody></table></div>`;
+    return shell(`Tarjeta personal · ${player.name}`,snapshot,`<h2>${playerNameWithCategory(player)}</h2>${line}`,[player]);
+  }
+
+    function globalCard(snapshot){
+    const renderHalf=snapshot.jr910Preview?previewStrokeHalf:strokeHalf;
+    if(snapshot.holesPlayed?.length===9)return shell("Tarjeta Global · 9 hoyos",snapshot,renderHalf(snapshot,snapshot.holesPlayed[0],snapshot.holesPlayed[8],"VUELTA DE 9 HOYOS"));
+    return shell(snapshot.version>1?"Tarjeta Global corregida":"Tarjeta Global",snapshot,`${renderHalf(snapshot,1,9,"PRIMERA VUELTA")}${renderHalf(snapshot,10,18,"SEGUNDA VUELTA")}`);
   }
 
   function personalCard(snapshot,player){
+    if(snapshot.jr910Preview)return previewPersonalCard(snapshot,player);
     const stats=playerStats(player),bars=stats.holes.map(hole=>{const diff=hole.net-hole.par,height=Math.min(48,Math.max(2,Math.abs(diff)*22));return`<span class="bar ${diff>0?'over':''}"><i style="height:${height}px"></i><b>${hole.hole}<br>${rel(diff)}</b></span>`}).join("");
     const line=`<div class="table-wrap"><table><tr><th>HOYO</th>${stats.holes.map(hole=>`<th>${hole.hole}</th>`).join("")}</tr><tr class="par-row"><th>PAR</th>${stats.holes.map(hole=>`<td>${hole.par}</td>`).join("")}</tr><tr><th>GROSS</th>${stats.holes.map(hole=>`<td>${hole.gross}</td>`).join("")}</tr><tr><th>HDCP</th>${stats.holes.map(hole=>`<td>${hole.strokes}</td>`).join("")}</tr><tr><th>NETO</th>${stats.holes.map(hole=>`<td>${hole.net}</td>`).join("")}</tr></table></div>`;
     const items=[["Gross",stats.gross],["Neto",stats.net],["Contra par",rel(stats.relative)],["Tiros HCP",stats.strokes],["Águilas",stats.eagles],["Birdies",stats.birdies],["Pares",stats.pars],["Bogeys",stats.bogeys],["Dobles",stats.doubleBogeys],["Triples+",stats.triplePlus],["Mejor hoyo",stats.best?.hole||"—"],["Peor hoyo",stats.worst?.hole||"—"],["Mejor vuelta",stats.bestNine?`${stats.bestNine.from}-${stats.bestNine.to}: ${stats.bestNine.net}`:"—"],["Prom. Par 3",stats.byPar[3]??"—"],["Prom. Par 4",stats.byPar[4]??"—"],["Prom. Par 5",stats.byPar[5]??"—"]].map(([key,value])=>`<div class="stat"><b>${key}</b><br>${value}</div>`).join("");
@@ -187,9 +218,9 @@ const FOUR_BALL_TEAM_CLASSES=["team-green","team-gold","team-blue"];
   function build(snapshot){
     if(!snapshot||!["officially_closed","corrected"].includes(snapshot.status)||!snapshot.sha256)throw new Error("Se requiere snapshot oficialmente cerrado");
     const stableford=snapshot.mode==="stableford",matchPlay=snapshot.mode==="match_play",fourBall=snapshot.mode==="four_ball",universales=snapshot.mode==="universales",mode=stableford?"stableford":matchPlay?"match_play":fourBall?"four_ball":universales?"universales":"stroke";
-    const baseGlobalHtml=stableford?stablefordGlobalCard(snapshot):matchPlay?matchPlayGlobalCard(snapshot):fourBall?fourBallGlobalCard(snapshot):universales?universalesGlobalCard(snapshot):globalCard(snapshot),globalWithTotals=baseGlobalHtml.replace("</main>",`${approvedRoundTotals(snapshot)}</main>`),sidePanels=sideGamePanels(snapshot),globalHtml=sidePanels?globalWithTotals.replace("</main>",`${sidePanels}</main>`):globalWithTotals;
+    const baseGlobalHtml=stableford?stablefordGlobalCard(snapshot):matchPlay?matchPlayGlobalCard(snapshot):fourBall?fourBallGlobalCard(snapshot):universales?universalesGlobalCard(snapshot):globalCard(snapshot),globalWithTotals=snapshot.jr910Preview?baseGlobalHtml:baseGlobalHtml.replace("</main>",`${approvedRoundTotals(snapshot)}</main>`),sidePanels=sideGamePanels(snapshot),globalHtml=sidePanels?globalWithTotals.replace("</main>",`${sidePanels}</main>`):globalWithTotals;
     const global={kind:"global",mode,name:stableford?`tarjeta-global-stableford-v${snapshot.version}.html`:matchPlay?`tarjeta-global-match-play-v${snapshot.version}.html`:fourBall?`tarjeta-global-four-ball-v${snapshot.version}.html`:universales?`tarjeta-global-universales-v${snapshot.version}.html`:`tarjeta-global-v${snapshot.version}.html`,html:globalHtml};
-    const personal=snapshot.players.map(player=>{const basePersonalHtml=stableford?stablefordPersonalCard(snapshot,player):matchPlay?matchPlayPersonalCard(snapshot,player):fourBall?fourBallPersonalCard(snapshot,player):universales?universalesPersonalCard(snapshot,player):personalCard(snapshot,player),personalWithTotals=basePersonalHtml.replace("</main>",`${approvedRoundTotals(snapshot,[player])}</main>`),personalHtml=sidePanels?personalWithTotals.replace("</main>",`${sidePanels}</main>`):personalWithTotals;return{kind:"personal",mode,playerId:player.id,name:stableford?`tarjeta-stableford-${slug(player.name)}-v${snapshot.version}.html`:matchPlay?`tarjeta-match-play-${slug(player.name)}-v${snapshot.version}.html`:fourBall?`tarjeta-four-ball-${slug(player.name)}-v${snapshot.version}.html`:universales?`tarjeta-universales-${slug(player.name)}-v${snapshot.version}.html`:`tarjeta-${slug(player.name)}-v${snapshot.version}.html`,html:personalHtml,stats:stableford?stablefordPlayerStats(player):universales?universalesPlayerStats(snapshot,player):playerStats(player)}});
+    const personal=snapshot.players.map(player=>{const basePersonalHtml=stableford?stablefordPersonalCard(snapshot,player):matchPlay?matchPlayPersonalCard(snapshot,player):fourBall?fourBallPersonalCard(snapshot,player):universales?universalesPersonalCard(snapshot,player):personalCard(snapshot,player),personalWithTotals=snapshot.jr910Preview?basePersonalHtml:basePersonalHtml.replace("</main>",`${approvedRoundTotals(snapshot,[player])}</main>`),personalHtml=sidePanels?personalWithTotals.replace("</main>",`${sidePanels}</main>`):personalWithTotals;return{kind:"personal",mode,playerId:player.id,name:stableford?`tarjeta-stableford-${slug(player.name)}-v${snapshot.version}.html`:matchPlay?`tarjeta-match-play-${slug(player.name)}-v${snapshot.version}.html`:fourBall?`tarjeta-four-ball-${slug(player.name)}-v${snapshot.version}.html`:universales?`tarjeta-universales-${slug(player.name)}-v${snapshot.version}.html`:`tarjeta-${slug(player.name)}-v${snapshot.version}.html`,html:personalHtml,stats:stableford?stablefordPlayerStats(player):universales?universalesPlayerStats(snapshot,player):playerStats(player)}});
     return{global,personal,all:[global,...personal]};
   }
 

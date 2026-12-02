@@ -17,7 +17,7 @@ assert.match(app,/JR 9\/10/);
 assert.match(app,/name:i===0\?"Mateo Castillo":"",category:"jr_9_10",handicap:"0",tee:"Plateado"/);
 assert.match(app,/Array\.from\(\{length:4\}/);
 assert.match(app,/draft-whatsapp-field,body\.jr910-preview \.stableford-whatsapp-field/);
-assert.match(app,/20261202-R256/);
+assert.match(app,/20261202-R257/);
 assert.match(app,/JR910_PREVIEW_STORAGE_KEY/);
 assert.match(app,/if\(JR910_PREVIEW\)return readStoredRound\(JR910_PREVIEW_STORAGE_KEY\)\|\|blankRound\(\)/);
 assert.match(app,/localStorage\.setItem\(JR910_PREVIEW_STORAGE_KEY,payload\);return true/);

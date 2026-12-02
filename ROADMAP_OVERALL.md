@@ -2420,3 +2420,13 @@ R253 inventory seal correction: digest recomputed in Git path sort order; no app
 
 - Archivos de Guatemala intervenidos: index-grupal.html, pwa-launch.html, manifest.webmanifest, service-worker.js, release.json y test-v407-r24c-public-pwa-bootstrap.mjs; sello: CONTROL_PROYECTO_SCIRE/INVENTARIOS_V311.lock.json.
 - Se corrigió el análisis de parámetros en pwa-launch.html para conservar el redireccionamiento al reabrir el preview instalado.\n
+
+## R257 · Preview Guatemala: score compartido acumulado
+
+- Para JR 9/10, la tarjeta compartida global y personal presenta SCORE y el +/- acumulado por hoyo; sin filas NETO/HDCP y con `—` cuando va par.
+- La ruta general no cambia. Cambios en `index-grupal.html`, `card-artifacts.js`, controles de regresión y release R257.
+
+## R257 · Preview Guatemala: score compartido acumulado
+
+- Para JR 9/10, las tarjetas global y personal presentan SCORE y el +/- acumulado por hoyo; no muestran filas NETO/HDCP y usan `—` cuando el acumulado va par.
+- Se actualizan `index-grupal.html`, `card-artifacts.js`, controles de regresión, release y sello del Preview. Las tarjetas de los demás modos conservan su formato.

@@ -2329,3 +2329,18 @@ R253 inventory seal correction: digest recomputed in Git path sort order; no app
 
 - Archivos de Guatemala intervenidos: index-grupal.html, pwa-launch.html, manifest.webmanifest, service-worker.js, release.json y test-v407-r24c-public-pwa-bootstrap.mjs; sello: CONTROL_PROYECTO_SCIRE/INVENTARIOS_V311.lock.json.
 - Se corrigió el análisis de parámetros en pwa-launch.html para conservar el redireccionamiento al reabrir el preview instalado.\n
+
+## R257 · Tarjeta compartida JR 9/10 acumulada
+
+- `index-grupal.html`: el snapshot compartido marca la precarga JR 9/10 y el resultado acumulado par muestra `—` en vez de `EVEN`.
+- `card-artifacts.js`: las tarjetas global y personal de esta precarga muestran `SCORE` y `+/- ACUMULADO` por hoyo, sin filas ni valores de HDCP/NETO; las demás tarjetas conservan su formato.
+- `test-cumulative-hole-result.mjs`: fija regresión para par, acumulado al cambiar de hoyo y preservación del formato estándar.
+- Release Preview: R257; service worker renovado para evitar reutilizar la tarjeta compartida anterior.
+
+## R257 · Tarjeta compartida JR 9/10 acumulada
+
+- `index-grupal.html`: el snapshot compartido marca la precarga JR 9/10 y el resultado acumulado par muestra `—` en vez de `EVEN`.
+- `card-artifacts.js`: las tarjetas global y personal de esta precarga presentan `SCORE` y `+/- ACUMULADO` por hoyo, sin filas ni valores de HDCP/NETO; las demás tarjetas conservan su formato.
+- `test-cumulative-hole-result.mjs`: fija regresión para par, acumulado, transición entre hoyos y preservación del formato estándar.
+- `service-worker.js`, `release.json` y `test-v407-r24c-public-pwa-bootstrap.mjs`: sincronizan la precarga R257 y evitan reutilizar el artefacto anterior.
+- Sello del inventario del candidato: `CONTROL_PROYECTO_SCIRE/INVENTARIOS_V311.lock.json`.
