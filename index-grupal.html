@@ -1381,7 +1381,7 @@ function renderPreviousRoundControls(){
 function renderPlayerEditControls(){
   const add=$("addPlayerButton"),back=$("backToRegistrationButton"),editable=!!(round.configured&&!round.provisional&&!round.officiallyClosedAt);
   if(back)back.classList.toggle("hidden",!round.configured);
-  const canAddPlayer=editable&&round.mode!=="match_play"&&round.players.length<4;
+  const canAddPlayer=editable&&round.mode!=="match_play"&&(round.mode==="stableford"?round.players.length<6:round.players.length<4);
   if(add)add.classList.toggle("hidden",!(canAddPlayer&&round.mode!=="four_ball"));
 }
 function activatePreviousOperationalRound(modeHint=null,fromSetup=false){
@@ -3962,7 +3962,7 @@ function openCurrentRoundDataEditor(){
   if(!round.configured)return openNewRoundDraft();
   if(round.provisional)return openNewRoundDraft();
   if(round.mode==="four_ball")return openSetup("correction");
-  return openSetup(round.mode==="match_play"?"correction":round.players.length<4?"add":"correction");
+  return openSetup(round.mode==="match_play"||round.players.length>=(round.mode==="stableford"?6:4)?"correction":"add");
 }
 function openNewRoundDraft(){
   // NUEVA RONDA conserva la ronda anterior únicamente en HISTORIAL y limpia
