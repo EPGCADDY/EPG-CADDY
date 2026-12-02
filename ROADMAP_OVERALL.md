@@ -2393,3 +2393,10 @@ R253 inventory seal correction: digest recomputed in Git path sort order; no app
 - `persist()` guarda la tarjeta previa con su ID, y `loadRound()` vuelve a leerla antes de mostrar el Registro. Si no hay tarjeta previa guardada, se presenta el preset. Al cerrar la aplicación, se conserva mediante los eventos de guardado existentes.
 - Regresión añadida a `test-v407-r24c-public-pwa-bootstrap.mjs` para identidad por enlace, carga aislada, guardado y continuidad PWA.
 - Archivos de esta versión: `index-grupal.html`, `pwa-launch.html`, `service-worker.js`, `release.json`, `test-v407-r24c-public-pwa-bootstrap.mjs`, ambos ROADMAPS e inventario. Producción permanece intacta.
+
+
+## R255 · Preview JR 9/10: hándicap visible y nombre blanco · 2 diciembre 2026
+
+- La precarga San Isidro / JR 9/10 conserva a Mateo Castillo primero y tres filas vacías; ahora las cuatro filas muestran hándicap 0 y el texto del campo nombre queda blanco uniforme.
+- Se mantiene persistencia local aislada por `jr910_preview_id`, guardado al ocultar/cerrar Safari y restauración al reabrir la misma tarjeta. WhatsApp permanece oculto en este preview; el audio de la app no cambia.
+- Cambios limitados a `index-grupal.html`, `service-worker.js` y `release.json`; producción y Tour no cambian.
