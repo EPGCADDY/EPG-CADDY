@@ -2419,3 +2419,4 @@ R253 inventory seal correction: digest recomputed in Git path sort order; no app
 - El subtítulo de datos de jugadores ya no menciona WhatsApp. Se preservan el audio y el resto del recorrido existente.
 
 - Archivos de Guatemala intervenidos: index-grupal.html, pwa-launch.html, manifest.webmanifest, service-worker.js, release.json y test-v407-r24c-public-pwa-bootstrap.mjs; sello: CONTROL_PROYECTO_SCIRE/INVENTARIOS_V311.lock.json.
+- Se corrigió el análisis de parámetros en pwa-launch.html para conservar el redireccionamiento al reabrir el preview instalado.\n
