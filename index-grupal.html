@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/official-logos/golf-score-card-gt-apple-touch-v345-180.png">
 <title>Golf Score Card Guatemala</title>
 <meta name="gscg-build" content="V363-RECORDED-MOBILE-BEHAVIOR-20260828">
-  <meta name="gscg-release" content="20261202-R254">
+  <meta name="gscg-release" content="20261202-R255">
 <meta name="gscg-explicit-new-round-entry" content="V364-EXPLICIT-NEW-ROUND-ENTRY-20260828">
 <meta name="gscg-active-round-recovery" content="V365-ACTIVE-ROUND-RECOVERY-20260828">
 <meta name="gscg-principal-entry-recovery" content="V366-PRINCIPAL-ENTRY-RECOVERY-20260828">
@@ -4480,13 +4480,13 @@ if(window.GSC_GUEST_ACCESS){enforceGuestAccess();setInterval(enforceGuestAccess,
 if(JR910_PREVIEW&&!isRecoverableStoredRound(round)){
   document.body.classList.add("jr910-preview");
   const previewStyle=document.createElement("style");
-  previewStyle.textContent="body.jr910-preview .draft-whatsapp-field,body.jr910-preview .stableford-whatsapp-field{display:none!important}body.jr910-preview #sendFinalCardPlayers{display:none!important}";
+  previewStyle.textContent="body.jr910-preview .draft-whatsapp-field,body.jr910-preview .stableford-whatsapp-field{display:none!important}body.jr910-preview #sendFinalCardPlayers{display:none!important}body.jr910-preview .draft-name-input{color:#fff!important}";
   document.head.appendChild(previewStyle);
   openSetup("new");
   draftCourse="san_isidro";draftRoundMode="general";draftPlayers=[];draftTournament=null;
   activateCourse(draftCourse);
   if(SAN_ISIDRO_TEES.Plateado)SAN_ISIDRO_TEES.Plateado.label="JR 9/10";
-  manualDraftRows=Array.from({length:4},(_,i)=>({name:i===0?"Mateo Castillo":"",category:"jr_9_10",handicap:"",tee:"Plateado",countryCode:"502",whatsapp:"",dirty:true}));
+  manualDraftRows=Array.from({length:4},(_,i)=>({name:i===0?"Mateo Castillo":"",category:"jr_9_10",handicap:"0",tee:"Plateado",countryCode:"502",whatsapp:"",dirty:true}));
   progressiveVisibleRegistrationCount=4;renderDraft();showStep1();
   document.querySelectorAll(".registration-method-fields").forEach(node=>node.textContent="NOMBRE + CATEGORÍA + HDCP + MARCAS");
   if(document.getElementById("shareGlobalCard"))document.getElementById("shareGlobalCard").textContent="COMPARTIR GLOBAL";
