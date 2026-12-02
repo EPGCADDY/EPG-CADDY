@@ -661,3 +661,5 @@ Solicitud: **24 de agosto de 2026**. Alcance: hacer que el registro Stableford u
 - V407-R8: únicamente audio de resultados y máximo cuatro jugadores en el registro general; sello y roadmap reflejan el Preview.
 
 - Pruebas alineadas: alta general hasta cuatro; Stableford conserva sus seis casillas de jugadores.
+
+- `test-stableford-clean-roster-history.mjs` cubre cuatro casillas generales y conserva las seis casillas independientes de Stableford.

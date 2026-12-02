@@ -631,3 +631,5 @@ El **24 de agosto de 2026** se auditan todas las pantallas y rutas desde la base
 - V407-R8: únicamente audio de resultados y máximo cuatro jugadores en el registro general; sello y roadmap reflejan el Preview.
 
 - Pruebas alineadas: alta general hasta cuatro; Stableford conserva sus seis casillas de jugadores.
+
+- `test-stableford-clean-roster-history.mjs` cubre cuatro casillas generales y conserva las seis casillas independientes de Stableford.
