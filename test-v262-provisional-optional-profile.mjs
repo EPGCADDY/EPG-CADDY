@@ -32,7 +32,7 @@ assert.match(html,/t\.count\?t\.gross:""/);
 assert.match(html,/\.provisional-mode \.summary table\{min-width:0;width:100%;table-layout:fixed\}/);
 
 const start=html.slice(html.indexOf("function startProvisionalScorecard()"),html.indexOf("function isOmittedScore"));
-assert.match(start,/Array\\.from\\(\\{length:4\\},\\(_,i\\)=>provisionalPlayerFromOptionalRow\\(manualDraftRows\\[i\\],i\\)\\)/);
+assert.match(start,/Array\.from\(\{length:4\},\(_,i\)=>provisionalPlayerFromOptionalRow\(manualDraftRows\[i\],i\)\)/);
 assert.doesNotMatch(start,/savePlayersToDirectory|archiveRoundSnapshot|officiallyCloseRound/);
 
 const parserSource=html.slice(html.indexOf("function parseProvisionalProfileTranscript"),html.indexOf("function applyProvisionalProfileChange"));

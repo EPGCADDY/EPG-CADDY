@@ -670,3 +670,4 @@ Solicitud: **24 de agosto de 2026**. Alcance: hacer que el registro Stableford u
 - V407-R8 Preview: se corrige la prueba de cuatro espacios generales; el formulario Stableford mantiene sus seis jugadores independientes.
 - V407-R8 Preview: los nuevos añadidos a una ronda General y el dictado de jugador quedan topados en cuatro; las rondas históricas y Stableford conservan sus datos y reglas.
 - V407-R8 Preview: el botón de alta durante una ronda General también bloquea el quinto jugador; las rondas ya guardadas no se borran.
+- Regresión de prueba V407-R8: se corrige la expresión del gate de precarga para verificar exactamente cuatro espacios y el bloqueo del quinto.
