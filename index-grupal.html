@@ -937,7 +937,7 @@ body.gsc-setup-open:has(#setupOverlay.visible) main{display:none}
         <div class="newbie-guide-title">DICTA ASÍ:</div>
         <div>MIGUEL · 14 · BLANCAS</div>
         <div>OTRO JUGADOR · NOMBRE + HDCP + MARCAS</div>
-        <div class="newbie-guide-player">HASTA 6 JUGADORES</div>
+        <div class="newbie-guide-player">HASTA 4 JUGADORES</div>
         <div>LUEGO TOCA OK</div>
       </div>
       <div class="nr-mic" id="setupMicWrap"><button class="mic-hit" id="setupMic" aria-label="Abrir Caddie universal o dictar jugadores"></button><div class="mic-visual" aria-hidden="true"><svg class="setup-mic-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21H8v2h8v-2h-3v-3.08A7 7 0 0 0 19 11h-2Z"/></svg></div></div>
@@ -1158,7 +1158,7 @@ const STABLEFORD_ACTIVE_KEY="golf-score-card-guatemala-stableford-active-v1";
 const STABLEFORD_OFFICIAL_HOSTING_URL="/index-grupal.html?stableford_emergency=countryclub&emergency_clean=1&v=305";
 let round=sfEmergency?(latestStoredRound("stableford")||blankRound()):demoControlManual?(readStoredRound(DEMO_CONTROL_MANUAL_KEY)||blankRound()):loadRound();
 let sfRestoredActive=!!(sfEmergency&&round.configured&&round.mode==="stableford");
-let draftPlayers=[],manualDraftRows=Array.from({length:6},()=>({name:"",category:"",handicap:"",tee:""})),draftTournament=null,draftCourse="pulte",draftRoundMode="general",draftSkins=defaultSkinsDraft(),draftWolf=defaultWolfDraft(),draftVegas=defaultVegasDraft(),draftDots=defaultDotsDraft(),sideGameControlHole=1,rosterEditMode=false,rosterEditJoinHole=1,handicapRectificationMode=false,nameCorrectionMode=false,profileCorrectionMode=false,rosterAddMode=false;
+let draftPlayers=[],manualDraftRows=Array.from({length:4},()=>({name:"",category:"",handicap:"",tee:""})),draftTournament=null,draftCourse="pulte",draftRoundMode="general",draftSkins=defaultSkinsDraft(),draftWolf=defaultWolfDraft(),draftVegas=defaultVegasDraft(),draftDots=defaultDotsDraft(),sideGameControlHole=1,rosterEditMode=false,rosterEditJoinHole=1,handicapRectificationMode=false,nameCorrectionMode=false,profileCorrectionMode=false,rosterAddMode=false;
 let setupSegmentOrder=[],setupSegmentText=new Map(),setupPendingItems=new Set(),setupFinalizeRequested=false,setupFinalizeTimer=null,setupTranscriptionWatchdog=null;
 let setupLocked=false,setupSpeechActive=false,setupManualCommitPending=false;
 let roundSegmentOrder=[],roundSegmentText=new Map(),roundPendingItems=new Set(),roundFinalizeRequested=false,roundFinalizeTimer=null,roundTranscriptionWatchdog=null,roundSpeechActive=false,roundActiveSpeechItems=new Set();
@@ -1429,11 +1429,11 @@ function courseKeyForName(name){const target=normalizeSpeech(name);return Object
 function clearDraftState(){try{localStorage.removeItem(activeDraftStorageKey())}catch{}}
 function emptyManualDraftRow(){return{name:"",category:"",handicap:"",tee:"",dirty:false}}
 function manualRowFromPlayer(player){return{name:canonicalPlayerName(player?.name),category:normalizeTournamentCategory(player?.tournamentCategory),handicap:Number.isInteger(Number(player?.handicap))?String(Number(player.handicap)):"",tee:TEES[player?.tee]?player.tee:"",dirty:false,id:player?.id||null}}
-function seedManualDraftRowsFromPlayers(){manualDraftRows=Array.from({length:6},(_,i)=>draftPlayers[i]?manualRowFromPlayer(draftPlayers[i]):emptyManualDraftRow())}
+function seedManualDraftRowsFromPlayers(){manualDraftRows=Array.from({length:4},(_,i)=>draftPlayers[i]?manualRowFromPlayer(draftPlayers[i]):emptyManualDraftRow())}
 function manualRowHasData(row){return !!(String(row?.name||"").trim()||row?.category||String(row?.handicap??"").trim()||row?.tee)}
 function setManualRegistrationStatus(message){const status=$("setupStatus");if(status){status.classList.remove("listening");status.textContent=message}return false}
 function syncDraftPlayersFromManualRows({strict=false,renderAfter=false}={}){
-  const next=[],seen=new Set(),limit=6;let incomplete=null;
+  const next=[],seen=new Set(),limit=4;let incomplete=null;
   for(let i=0;i<limit;i++){
     const row=manualDraftRows[i]||emptyManualDraftRow(),hasData=manualRowHasData(row),name=canonicalPlayerName(row.name),category=normalizeTournamentCategory(row.category),handicapText=String(row.handicap??"").trim(),handicap=Number(handicapText),tee=normalizeTee(row.tee);
     if(!hasData)continue;
@@ -1456,7 +1456,7 @@ function syncDraftPlayersFromManualRows({strict=false,renderAfter=false}={}){
   if(strict&&draftWolf.enabled&&(next.length<3||next.length>6))return setManualRegistrationStatus("WOLF REQUIERE DE 3 A 6 JUGADORES");
   if(strict&&draftVegas.enabled&&![4,6].includes(next.length))return setManualRegistrationStatus("VEGAS REQUIERE 4 O 6 JUGADORES · 2 O 3 PAREJAS");
   if(strict&&draftDots.enabled&&next.length<2)return setManualRegistrationStatus("DOTS REQUIERE DE 2 A 6 JUGADORES");
-  if(strict&&!next.length)return setManualRegistrationStatus("REGISTRA DE 1 A 6 JUGADORES");
+  if(strict&&!next.length)return setManualRegistrationStatus("REGISTRA DE 1 A 4 JUGADORES");
   if(rosterEditMode&&next.length<draftPlayers.length)return setManualRegistrationStatus("NO SE PUEDE ELIMINAR UN JUGADOR DESDE ESTA CORRECCIÓN");
   draftPlayers=next.map((p,i)=>normalizePlayer({...p,id:p.id||`p${i+1}`},i));
   savePlayersToDirectory(draftPlayers,{source:"registration"});
@@ -1465,7 +1465,7 @@ function syncDraftPlayersFromManualRows({strict=false,renderAfter=false}={}){
   return true;
 }
 function generalSetupState(){
-  const seen=new Set(),limit=6;let count=0,complete=true;
+  const seen=new Set(),limit=4;let count=0,complete=true;
   for(let i=0;i<limit;i++){
     const row=manualDraftRows[i]||emptyManualDraftRow();if(!manualRowHasData(row))continue;
     const name=canonicalPlayerName(row.name),handicapText=String(row.handicap??"").trim(),handicap=Number(handicapText),tee=normalizeTee(row.tee),key=canonicalPlayerNameKey(name);
@@ -1664,7 +1664,7 @@ function parseSetupTranscript(transcript){
   let i=0;
   while(i<tokens.length&&["campo","el","pulte","golf","agregar","agrega","anadir","añadir","incorporar","incorpora","jugador","jugadora","jugadores","jugadoras","rectificacion","rectificar","rectifico","rectificando","de","handicap","nombre"].includes(tokens[i]))i++;
   const changes=[];
-  const maxChanges=rosterAddMode?Math.max(0,6-draftPlayers.length):6;
+  const maxChanges=rosterAddMode?Math.max(0,4-draftPlayers.length):4;
   if(rosterAddMode&&maxChanges<=0)return{ok:false,speech:"Error"};
   while(i<tokens.length){
     while(i<tokens.length&&["y","luego","despues","después","otro","otra","siguiente"].includes(tokens[i]))i++;
@@ -1673,7 +1673,7 @@ function parseSetupTranscript(transcript){
     if(seg.next<=i)return{ok:false,speech:"Error"};
     changes.push(seg.change);i=seg.next;
     if(rosterAddMode&&changes.length>maxChanges)return{ok:false,speech:"Error"};
-    if(!rosterAddMode&&changes.length>=6){while(i<tokens.length&&["y","luego","despues","después"].includes(tokens[i]))i++;if(i<tokens.length)return{ok:false,speech:"Error"};break}
+    if(!rosterAddMode&&changes.length>=4){while(i<tokens.length&&["y","luego","despues","después"].includes(tokens[i]))i++;if(i<tokens.length)return{ok:false,speech:"Error"};break}
   }
   if(!changes.length)return{ok:false,speech:"Error"};
   const deduplicated=deduplicateSetupChanges(changes);
@@ -2058,7 +2058,7 @@ function rememberConversationBargeIn(itemId,text,{replace=false}={}){
 function cumulativeAllPlayersSpeech(){
   if(!round.configured||!round.players.length)return{ok:false,speech:"Error"};
   const lines=[];
-  for(const p of round.players){
+  for(const p of round.players.slice(0,4)){
     if(!playerEligibleForResults(p,ALL))continue;
     const t=totals(p,ALL);
     if(!t.count)continue;
@@ -3009,7 +3009,7 @@ function startProvisionalScorecard(){
   if(!selectedCourse?.configured){$("setupStatus").textContent=`${selectedCourse?.name?.toUpperCase()||"CAMPO"} · PENDIENTE CARGAR TARJETA OFICIAL`;return false}
   if(listening)setVoice(false);if(activeResponseId||stopMonitorActive)stopAuthorizedSpeech();teardownRealtime();resetSetupCapture();resetRoundCapture();
   activateCourse(draftCourse);
-  const provisionalPlayers=Array.from({length:6},(_,i)=>provisionalPlayerFromOptionalRow(manualDraftRows[i],i));
+  const provisionalPlayers=Array.from({length:4},(_,i)=>provisionalPlayerFromOptionalRow(manualDraftRows[i],i));
   const startedAt=new Date().toISOString();round={id:newRoundId(),version:2,configured:true,provisional:true,courseKey:draftCourse,course:selectedCourse.name,tournament:null,players:assignStablePlayerSlots(provisionalPlayers),announced:{front:true,back:true,complete:true},weather:null,createdAt:startedAt,updatedAt:startedAt,endedAt:null,durationSeconds:null,timerLastInstructionAt:startedAt};
   rosterEditMode=false;handicapRectificationMode=false;nameCorrectionMode=false;profileCorrectionMode=false;rosterAddMode=false;rosterEditJoinHole=1;voiceContext="round";persist();closeSetup();render();scheduleRoundTimerIdleShutdown();return true
 }
@@ -3093,7 +3093,7 @@ function segmentComplete(holes){return round.players.length>0&&round.players.eve
 function versusParSpeech(diff){return diff===0?"par":diff>0?`${diff} sobre par`:`${Math.abs(diff)} bajo par`}
 function segmentSpeech(title,holes){
   const lines=[];
-  for(const p of round.players){
+  for(const p of round.players.slice(0,4)){
     const activeHoles=requiredHolesForPlayer(p,holes);if(!activeHoles.length)continue;
     if(!playerEligibleForResults(p,activeHoles))continue;
     const t=totals(p,activeHoles);
@@ -3696,7 +3696,7 @@ function clearAllRegistrationPlayers(){
   try{localStorage.setItem(PRINCIPAL_RESET_KEY,"1")}catch{}
   round=blankRound();
   draftPlayers=[];
-  manualDraftRows=Array.from({length:6},()=>emptyManualDraftRow());
+  manualDraftRows=Array.from({length:4},()=>emptyManualDraftRow());
   draftTournament=null;draftCourse="pulte";draftRoundMode="general";resetDraftGames();resetRoundCapture();
   clearDraftState();
   resetSetupCapture();
@@ -3897,9 +3897,9 @@ function renderDraft(){
   renderSideGameDrafts();
   syncDraftModeSelection(draftGame);
   $("playerVoicePrompt").textContent=draftGame?`REGISTRO ${draftGame.toUpperCase()} · ${draftGame==="vegas"?"4 O 6":"HASTA 6"} JUGADORES`:draftRoundMode==="match_play"?"REGISTRO MATCH PLAY · HASTA TRES PAREJAS":draftRoundMode==="four_ball"?"REGISTRO FOUR BALL · HASTA TRES PAREJAS":draftRoundMode==="universales"?"REGISTRO UNIVERSALES · 3 O 4 JUGADORES":"REGISTRO DE JUGADORES";
-  document.querySelector(".newbie-guide-player").textContent=draftGame?draftGame==="vegas"?"VEGAS: 2 O 3 PAREJAS":`${draftGame.toUpperCase()}: HASTA 6 JUGADORES`:draftRoundMode==="match_play"?"P1: 1–2 · P2: 3–4 · P3: 5–6":draftRoundMode==="four_ball"?"VERDE: 1–2 · ORO: 3–4 · AZUL: 5–6":"HASTA 6 JUGADORES";
+  document.querySelector(".newbie-guide-player").textContent=draftGame?draftGame==="vegas"?"VEGAS: 2 O 3 PAREJAS":`${draftGame.toUpperCase()}: HASTA 4 JUGADORES`:draftRoundMode==="match_play"?"P1: 1–2 · P2: 3–4 · P3: 5–6":draftRoundMode==="four_ball"?"VERDE: 1–2 · ORO: 3–4 · AZUL: 5–6":"HASTA 4 JUGADORES";
   let editHtml="",confirmHtml="";
-  const registrationSlots=6;
+  const registrationSlots=4;
   for(let i=0;i<registrationSlots;i++){
     const p=draftPlayers[i],row=manualDraftRows[i]||emptyManualDraftRow();
     if(p&&!row.dirty)manualDraftRows[i]=manualRowFromPlayer(p);
@@ -3943,7 +3943,7 @@ function openSetup(mode="new"){
   resetSetupCapture();
   renderDraft();
   showStep1();
-  $("setupStatus").textContent=profileCorrectionMode?"CORRIGE MANUALMENTE NOMBRE, HANDICAP Y/O MARCAS · LOS SCORES EXISTENTES SE CONSERVAN":rosterAddMode?`AGREGA UNO O VARIOS JUGADORES · DISPONIBLES ${Math.max(0,6-draftPlayers.length)}`:rosterEditMode?"AGREGA O CORRIGE JUGADORES · LOS SCORES EXISTENTES SE CONSERVAN":"";
+  $("setupStatus").textContent=profileCorrectionMode?"CORRIGE MANUALMENTE NOMBRE, HANDICAP Y/O MARCAS · LOS SCORES EXISTENTES SE CONSERVAN":rosterAddMode?`AGREGA UNO O VARIOS JUGADORES · DISPONIBLES ${Math.max(0,4-draftPlayers.length)}`:rosterEditMode?"AGREGA O CORRIGE JUGADORES · LOS SCORES EXISTENTES SE CONSERVAN":"";
   $("startRoundButton").textContent=profileCorrectionMode?"ACTUALIZAR DATOS":rosterEditMode?"ACTUALIZAR RONDA":"INICIAR RONDA";
   $("setupOk").textContent=profileCorrectionMode?"CONFIRMAR CAMBIOS":"OK";
   $("cancelSetup").classList.toggle("hidden",!round.configured);
@@ -3973,7 +3973,7 @@ function openNewRoundDraft(){
   try{localStorage.setItem(PRINCIPAL_RESET_KEY,"1")}catch{}
   clearDraftState();
   round=blankRound();
-  draftPlayers=[];manualDraftRows=Array.from({length:6},()=>emptyManualDraftRow());draftTournament=null;draftCourse="pulte";draftRoundMode="general";resetDraftGames();resetRoundCapture();
+  draftPlayers=[];manualDraftRows=Array.from({length:4},()=>emptyManualDraftRow());draftTournament=null;draftCourse="pulte";draftRoundMode="general";resetDraftGames();resetRoundCapture();
   if(sfEmergency)window.history.replaceState(null,"",window.location.pathname);
   render();
   dateSetup();
@@ -3984,7 +3984,7 @@ function openRegistrationPreservingActiveRound(){
   if(round.configured)persist();
   teardownRealtime();
   clearDraftState();
-  draftPlayers=[];manualDraftRows=Array.from({length:6},()=>emptyManualDraftRow());draftTournament=null;draftCourse="pulte";draftRoundMode="general";resetDraftGames();resetRoundCapture();
+  draftPlayers=[];manualDraftRows=Array.from({length:4},()=>emptyManualDraftRow());draftTournament=null;draftCourse="pulte";draftRoundMode="general";resetDraftGames();resetRoundCapture();
   dateSetup();
   openSetup("new");
   return true;
@@ -4208,7 +4208,7 @@ function openFreshStablefordSetup(){
   if(round.configured){persist();archiveRoundSnapshot(round)}
   teardownRealtime();
   for(const key of [ACTIVE_ROUND_KEY,STORAGE_KEY,STORAGE_BACKUP_KEY,MATCH_PLAY_ACTIVE_KEY,FOUR_BALL_ACTIVE_KEY,STABLEFORD_ACTIVE_KEY]){try{localStorage.removeItem(key)}catch{}}
-  clearDraftState();draftPlayers=[];manualDraftRows=Array.from({length:6},()=>emptyManualDraftRow());draftTournament=null;resetDraftGames();resetRoundCapture();
+  clearDraftState();draftPlayers=[];manualDraftRows=Array.from({length:4},()=>emptyManualDraftRow());draftTournament=null;resetDraftGames();resetRoundCapture();
   round={...blankRound(),mode:"stableford"};
   try{localStorage.setItem(STABLEFORD_ACTIVE_KEY,JSON.stringify(round))}catch{}
   resetStablefordSetupFields();render();return showStablefordSetup()
