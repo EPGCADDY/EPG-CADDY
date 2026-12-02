@@ -1381,7 +1381,7 @@ function renderPreviousRoundControls(){
 function renderPlayerEditControls(){
   const add=$("addPlayerButton"),back=$("backToRegistrationButton"),editable=!!(round.configured&&!round.provisional&&!round.officiallyClosedAt);
   if(back)back.classList.toggle("hidden",!round.configured);
-  const canAddPlayer=editable&&round.mode!=="match_play"&&round.players.length<6;
+  const canAddPlayer=editable&&round.mode!=="match_play"&&round.players.length<4;
   if(add)add.classList.toggle("hidden",!(canAddPlayer&&round.mode!=="four_ball"));
 }
 function activatePreviousOperationalRound(modeHint=null,fromSetup=false){
@@ -3025,7 +3025,7 @@ function parseProvisionalProfileTranscript(transcript){
   const playerAt=tokens.findIndex(token=>token==="jugador"||token==="jugadora");
   if(playerAt<0)return{matched:false};
   const slotToken=parseSpanishNumberTokens(tokens,playerAt+1);
-  if(!slotToken||slotToken.value<1||slotToken.value>6)return{matched:true,ok:false,speech:"Error"};
+  if(!slotToken||slotToken.value<1||slotToken.value>4)return{matched:true,ok:false,speech:"Error"};
   const slot=slotToken.value,rest=tokens.slice(slotToken.next);
   const hcpAt=rest.findIndex(token=>token==="handicap"||token==="hcp"),teeAtIndex=rest.findIndex((token,index)=>!!normalizeTee(token)||(["marca","marcas","tee","tees","color"].includes(token)&&!!teeAt(rest,index)));
   let handicap,handicapNumberAt=-1,tee;

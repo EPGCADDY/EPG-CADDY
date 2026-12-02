@@ -17,7 +17,7 @@ assert.match(html,/function applyProvisionalProfileChange\(change\)/);
 assert.match(html,/jugador dos Carlos; jugador dos handicap catorce; jugador dos marcas blancas/);
 assert.match(html,/const provisionalProfile=parseProvisionalProfileTranscript\(transcript\)/);
 assert.match(html,/function openCurrentRoundDataEditor\(\)/);
-assert.match(html,/openSetup\(round\.mode==="match_play"\?"correction":round\.players\.length<6\?"add":"correction"\)/);
+assert.match(html,/openSetup\(round\.mode==="match_play"\?"correction":round\.players\.length<4\?"add":"correction"\)/);
 assert.match(html,/backToRegistrationButton"\)\.addEventListener\("click",\(\)=>isStablefordRound\(\)\|\|round\.provisional\?openNewRoundDraft\(\):openCurrentRoundDataEditor\(\)\)/);
 assert.match(html,/provisional&&!provisionalHasTee\?blankYards:tee\.yds/);
 assert.match(html,/provisional&&!provisionalFull\?"":hcp/);
@@ -47,7 +47,7 @@ const parseProfile=new Function("round","normalizeSpeech","parseSpanishNumberTok
 assert.deepEqual(parseProfile("jugador dos Carlos catorce blancas"),{matched:true,ok:true,change:{slot:2,name:"Carlos",handicap:14,tee:"Blanco"}});
 assert.deepEqual(parseProfile("jugador tres handicap siete"),{matched:true,ok:true,change:{slot:3,name:undefined,handicap:7,tee:undefined}});
 assert.deepEqual(parseProfile("jugador cuatro marcas amarillas"),{matched:true,ok:true,change:{slot:4,name:undefined,handicap:undefined,tee:"Amarillo"}});
-assert.deepEqual(parseProfile("jugador cinco Andrea"),{matched:true,ok:true,change:{slot:5,name:"Andrea",handicap:undefined,tee:undefined}});
+assert.deepEqual(parseProfile("jugador cinco Andrea"),{matched:true,ok:false,speech:"Error"});
 assert.deepEqual(parseProfile("jugador tres hoyo cinco bogey"),{matched:false});
 assert.deepEqual(parseProfile("resultado jugador dos total"),{matched:false});
 

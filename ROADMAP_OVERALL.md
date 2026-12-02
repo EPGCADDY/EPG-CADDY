@@ -638,3 +638,4 @@ El **24 de agosto de 2026** se auditan todas las pantallas y rutas desde la base
 
 - Control Stableford UI: la prueba verifica el máximo de cuatro espacios del registro general, con Stableford independiente.
 - V407-R8 Preview: se corrige la prueba de cuatro espacios generales; el formulario Stableford mantiene sus seis jugadores independientes.
+- V407-R8 Preview: los nuevos añadidos a una ronda General y el dictado de jugador quedan topados en cuatro; las rondas históricas y Stableford conservan sus datos y reglas.
