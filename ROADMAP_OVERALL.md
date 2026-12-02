@@ -642,3 +642,4 @@ El **24 de agosto de 2026** se auditan todas las pantallas y rutas desde la base
 - V407-R8 Preview: el botón de alta durante una ronda General también bloquea el quinto jugador; las rondas ya guardadas no se borran.
 - Regresión de prueba V407-R8: se corrige la expresión del gate de precarga para verificar exactamente cuatro espacios y el bloqueo del quinto.
 - V407-R8: tope General de cuatro en nuevas altas; Stableford conserva su flujo independiente hasta seis y el historial no se modifica.
+- `test-v263-compact-players-back-button.mjs`: General bloquea la quinta alta; Stableford conserva la sexta y el botón ATRÁS no altera los scores.
