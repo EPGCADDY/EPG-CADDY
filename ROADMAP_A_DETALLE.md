@@ -2286,3 +2286,5 @@ Archivos de esta versión:
 
 - Cambio limitado a `index-grupal.html`: con cuatro jugadores registrados, el formulario no crea una quinta fila vacía; el audio mantiene la ruta y voz local de resultados existente.
 - Criterio de revisión del Preview: cuatro nombres registrados generan cuatro filas visibles; audio de resultados sigue usando `GSCDeviceClosures`; no cambia Producción.
+
+- Included in same Preview release commit as `index-grupal.html` and inventory seal.

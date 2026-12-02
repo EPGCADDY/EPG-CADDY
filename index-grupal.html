@@ -3317,6 +3317,7 @@ function renderDraft(){
   let editHtml="",confirmHtml="";
   const registrationSlots=rosterEditMode?Math.min(6,Math.max(1,draftPlayers.length+(draftPlayers.length<6?1:0))):6;
   if(rosterEditMode)progressiveVisibleRegistrationCount=Math.max(draftPlayers.length,Math.min(registrationSlots,progressiveVisibleRegistrationCount||draftPlayers.length||1));
+  // Keep the optional fifth row hidden when four players are registered.
   else if(draftPlayers.length)progressiveVisibleRegistrationCount=Math.max(progressiveVisibleRegistrationCount,Math.min(registrationSlots,draftPlayers.length));
   const visibleRegistrationCount=Math.min(registrationSlots,Math.max(1,progressiveVisibleRegistrationCount));
   for(let i=0;i<registrationSlots;i++){

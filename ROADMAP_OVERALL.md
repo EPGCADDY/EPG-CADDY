@@ -2377,3 +2377,5 @@ Archivos de esta versión:
 - `index-grupal.html` deja visibles únicamente los jugadores registrados y elimina la quinta fila vacía tras cuatro registros.
 - El audio de resultados conserva `GSCDeviceClosures` y la voz local de R251; no se modifica la locución ni el resto de modalidades.
 - Preview aislado desde R252. Producción permanece intacta.
+
+- Included in same Preview release commit as `index-grupal.html` and inventory seal.
