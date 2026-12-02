@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/official-logos/golf-score-card-gt-apple-touch-v345-180.png">
 <title>Golf Score Card Guatemala</title>
 <meta name="gscg-build" content="V363-RECORDED-MOBILE-BEHAVIOR-20260828">
-  <meta name="gscg-release" content="20261125-R252">
+  <meta name="gscg-release" content="20261202-R253">
 <meta name="gscg-explicit-new-round-entry" content="V364-EXPLICIT-NEW-ROUND-ENTRY-20260828">
 <meta name="gscg-active-round-recovery" content="V365-ACTIVE-ROUND-RECOVERY-20260828">
 <meta name="gscg-principal-entry-recovery" content="V366-PRINCIPAL-ENTRY-RECOVERY-20260828">
@@ -1528,8 +1528,9 @@ function enforceCanonicalDraftNames(){
   return changed;
 }
 const PLAYER_SLOT_SEQUENCE=[1,3,5,2,4,6];
-const TOURNAMENT_CATEGORIES={championship:"CAMPEONATO",a:"A",b:"B",c:"C",d:"D",senior:"SENIOR",super_senior:"SUPER SENIOR",female:"FEMENINA",none:"SIN CATEGORÍA"};
-const TOURNAMENT_PRELOAD_CATEGORIES={championship:"CAMPEONATO",a:"A",b:"B",c:"C",d:"D",senior:"SENIOR",super_senior:"SUPER SENIOR",female:"FEMENINA"};
+const JR910_PREVIEW=new URLSearchParams(location.search).get("jr910_preview")==="1";
+const TOURNAMENT_CATEGORIES={championship:"CAMPEONATO",a:"A",b:"B",c:"C",d:"D",senior:"SENIOR",super_senior:"SUPER SENIOR",female:"FEMENINA",none:"SIN CATEGORÍA",jr_9_10:"JR 9/10"};
+const TOURNAMENT_PRELOAD_CATEGORIES={championship:"CAMPEONATO",a:"A",b:"B",c:"C",d:"D",senior:"SENIOR",super_senior:"SUPER SENIOR",female:"FEMENINA",jr_9_10:"JR 9/10"};
 const CATEGORY_DEFAULT_TEES={championship:"Negro",a:"Azul",b:"Blanco",c:"Blanco",d:"Blanco",female:"Rojo",senior:"Blanco",super_senior:"Amarillo"};
 function normalizeTournamentCategory(value){const raw=String(value||"").trim().toLowerCase().replace(/[.\s-]+/g,"_");return TOURNAMENT_CATEGORIES[raw]?raw:""}
 function tournamentCategoryLabel(value){const key=normalizeTournamentCategory(value);return key?TOURNAMENT_CATEGORIES[key]:"SIN CATEGORÍA"}
@@ -3315,7 +3316,8 @@ function renderDraft(){
   syncDraftModeSelection(draftGame);
   $("playerVoicePrompt").textContent=draftGame?`REGISTRO ${draftGame.toUpperCase()} · ${draftGame==="vegas"?"4 O 6":"HASTA 6"} JUGADORES`:draftRoundMode==="match_play"?"REGISTRO MATCH PLAY · HASTA TRES PAREJAS":draftRoundMode==="four_ball"?"REGISTRO FOUR BALL · HASTA 3 TEAMS":draftRoundMode==="universales"?"REGISTRO UNIVERSALES · 3 O 4 JUGADORES":"REGISTRO DE JUGADORES";
   let editHtml="",confirmHtml="";
-  const registrationSlots=rosterEditMode?Math.min(6,Math.max(1,draftPlayers.length+(draftPlayers.length<6?1:0))):6;
+  const previewPlayerLimit=JR910_PREVIEW?4:6;
+  const registrationSlots=rosterEditMode?Math.min(previewPlayerLimit,Math.max(1,draftPlayers.length+(draftPlayers.length<previewPlayerLimit?1:0))):previewPlayerLimit;
   if(rosterEditMode)progressiveVisibleRegistrationCount=Math.max(draftPlayers.length,Math.min(registrationSlots,progressiveVisibleRegistrationCount||draftPlayers.length||1));
   else if(draftPlayers.length)progressiveVisibleRegistrationCount=Math.max(progressiveVisibleRegistrationCount,Math.min(registrationSlots,draftPlayers.length+(draftPlayers.length<registrationSlots?1:0)));
   const visibleRegistrationCount=Math.min(registrationSlots,Math.max(1,progressiveVisibleRegistrationCount));
@@ -3339,9 +3341,9 @@ function renderDraft(){
   $("confirmBody").innerHTML=confirmHtml;
   const addButton=$("addRosterPlayer");
   if(addButton){
-    const canAdd=rosterEditMode&&!profileCorrectionMode&&draftPlayers.length<6&&visibleRegistrationCount<=draftPlayers.length;
+    const canAdd=rosterEditMode&&!profileCorrectionMode&&draftPlayers.length<(JR910_PREVIEW?4:6)&&visibleRegistrationCount<=draftPlayers.length;
     addButton.classList.toggle("hidden",!canAdd);
-    addButton.textContent=`AGREGAR JUGADOR · ${draftPlayers.length}/6`;
+    addButton.textContent=`AGREGAR JUGADOR · ${draftPlayers.length}/${JR910_PREVIEW?4:6}`;
   }
   $("startRoundButton").textContent=profileCorrectionMode?"ACTUALIZAR DATOS":rosterEditMode?"ACTUALIZAR RONDA":"INICIAR RONDA";
   updateGeneralSetupValidity();
@@ -4471,7 +4473,21 @@ dateSetup();
 if(window.GSC_GUEST_ACCESS){enforceGuestAccess();setInterval(enforceGuestAccess,15000);navigator.serviceWorker?.getRegistrations?.().then(registrations=>registrations.forEach(registration=>registration.unregister())).catch(()=>{});document.getElementById("installAppButton")?.remove();document.getElementById("installAppOverlay")?.remove()}
 // La entrada explícita abre Registro sin borrar la ronda activa. La sustitución
 // continúa ocurriendo únicamente después de confirmar INICIAR RONDA.
-if(explicitNewRound){
+if(JR910_PREVIEW&&!isRecoverableStoredRound(round)){
+  document.body.classList.add("jr910-preview");
+  const previewStyle=document.createElement("style");
+  previewStyle.textContent="body.jr910-preview .draft-whatsapp-field,body.jr910-preview .stableford-whatsapp-field{display:none!important}body.jr910-preview #sendFinalCardPlayers{display:none!important}";
+  document.head.appendChild(previewStyle);
+  openSetup("new");
+  draftCourse="san_isidro";draftRoundMode="general";draftPlayers=[];draftTournament=null;
+  activateCourse(draftCourse);
+  if(SAN_ISIDRO_TEES.Plateado)SAN_ISIDRO_TEES.Plateado.label="JR 9/10";
+  manualDraftRows=Array.from({length:4},(_,i)=>({name:i===0?"Mateo Castillo":"",category:"jr_9_10",handicap:"",tee:"Plateado",countryCode:"502",whatsapp:"",dirty:true}));
+  progressiveVisibleRegistrationCount=4;renderDraft();showStep1();
+  document.querySelectorAll(".registration-method-fields").forEach(node=>node.textContent="NOMBRE + CATEGORÍA + HDCP + MARCAS");
+  if(document.getElementById("shareGlobalCard"))document.getElementById("shareGlobalCard").textContent="COMPARTIR GLOBAL";
+  if(document.getElementById("sharePersonalCard"))document.getElementById("sharePersonalCard").textContent="COMPARTIR PERSONAL";
+}else if(explicitNewRound){
   openNewRoundDraft();
 }else if(directHome){
   openRegistrationPreservingActiveRound();

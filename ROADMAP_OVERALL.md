@@ -2370,3 +2370,14 @@ Archivos de esta versión:
 - `test-cumulative-hole-result.mjs` verifica EVEN, colores, cambio de vuelta, corrección y hoyos omitidos.
 - `release.json` y `service-worker.js` sincronizan la versión; `CONTROL_PROYECTO_SCIRE/INVENTARIOS_V311.lock.json` sella la fuente antes de Preview.
 - El título de la tarjeta y su nombre para iPhone identifican Golf Score Card Guatemala. `scripts/build-manual-lab.mjs` ejecuta la prueba del acumulado antes de compilar.
+
+
+## R253 · Preview San Isidro JR 9/10 en Safari · 2 diciembre 2026
+
+- Base exacta: deployment R252 del enlace `pwa-launch.html` (commit c52514d010c72de424e576a26e67ec0877e82123). La entrada PWA conserva el mismo origen y pasa `jr910_preview=1` a `index-grupal.html`.
+- `index-grupal.html` precarga San Isidro, categoría JR 9/10 y tee Plateado para cuatro jugadores: Mateo Castillo primero y tres espacios vacíos. Plateado mantiene los yardajes de San Isidro (4,937 yd total).
+- En el preview quedan ocultos los campos de teléfono/WhatsApp y acciones de envío a jugadores; compartir tarjeta conserva rótulo genérico. El menú de compartir del iPhone sigue disponible para compartir el enlace.
+- `release.json`, `service-worker.js` y el meta de la app cambian a R253 para renovar caché.
+- `test-v407-r24c-public-pwa-bootstrap.mjs` verifica origen, query, preset y ausencia visible de WhatsApp.
+- Producción y rama de integración R252 intactas. El micrófono físico Safari requiere validación en el dispositivo.
+- Archivos: `index-grupal.html`, `pwa-launch.html`, `service-worker.js`, `release.json`, `test-v407-r24c-public-pwa-bootstrap.mjs`, `ROADMAP_A_DETALLE.md`, `ROADMAP_OVERALL.md`, `CONTROL_PROYECTO_SCIRE/INVENTARIOS_V311.lock.json`.

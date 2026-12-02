@@ -8,4 +8,15 @@ for(const path of ["/service-worker.js","/manifest.webmanifest","/manual.webmani
 }
 assert.match(middleware,/PUBLIC_PATHS\.has\(path\).*return next\(\)/s);
 
-console.log("PASS bootstrap PWA público: service worker y manifiestos no son sustituidos por access.html");
+const launcher=fs.readFileSync("pwa-launch.html","utf8");
+const app=fs.readFileSync("index-grupal.html","utf8");
+assert.match(launcher,/jr910_preview/);
+assert.match(launcher,/new URL\('\/index-grupal\.html',location\.origin\)/);
+assert.match(app,/const JR910_PREVIEW=new URLSearchParams\(location\.search\)\.get\("jr910_preview"\)==="1"/);
+assert.match(app,/JR 9\/10/);
+assert.match(app,/name:i===0\?"Mateo Castillo":"",category:"jr_9_10",handicap:"",tee:"Plateado"/);
+assert.match(app,/Array\.from\(\{length:4\}/);
+assert.match(app,/draft-whatsapp-field,body\.jr910-preview \.stableford-whatsapp-field/);
+assert.match(app,/20261202-R253/);
+console.log("PASS bootstrap PWA R253: Safari mismo origen, San Isidro JR 9/10 x4, WhatsApp oculto");
+
