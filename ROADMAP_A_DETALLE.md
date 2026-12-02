@@ -2322,3 +2322,4 @@ R253 inventory seal correction: digest recomputed in Git path sort order; no app
 - Se replica en Guatemala el guardado de contexto de Golf Tour en el lanzador PWA: parámetros del preview, almacenamiento persistente y cookie de arranque independiente.
 - El manifiesto abre el preview San Isidro JR 9/10 también desde el icono agregado a Inicio.
 - El subtítulo de datos de jugadores ya no menciona WhatsApp. Se preservan el audio y el resto del recorrido existente.
+\n- Archivos de Guatemala intervenidos: index-grupal.html, pwa-launch.html, manifest.webmanifest, service-worker.js, release.json y test-v407-r24c-public-pwa-bootstrap.mjs; sello: CONTROL_PROYECTO_SCIRE/INVENTARIOS_V311.lock.json.\n
