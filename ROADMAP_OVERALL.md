@@ -617,3 +617,5 @@ El **24 de agosto de 2026** se auditan todas las pantallas y rutas desde la base
 - Pruebas de registro alineadas con el límite autorizado: `test-course-catalog.mjs` y `test-v255-player-registration-boxes-codes.mjs`.
 
 - Continuidad con V407-R8; cambio acotado a audio de resultados y a cuatro espacios de registro general. Validación de rondas históricas de hasta seis jugadores permanece intacta.
+
+- `test-v290-brand-icons-cleanup.mjs`: instrucción General actualizada al tope de cuatro; Stableford conserva su guía independiente de seis.
