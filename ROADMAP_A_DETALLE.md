@@ -640,4 +640,4 @@ Solicitud: **24 de agosto de 2026**. Alcance: hacer que el registro Stableford u
 - `test-v407-r5a-history-visual-system.mjs`: bloquea la geometría premium de Historial y Estadísticas en escritorio e iPhone; `audit-project.mjs` lo incorpora como paquete 124. La aprobación física continúa pendiente y no se infiere del PASS automático.
 - `test-v260-round-points-player-return.mjs`: sustituye la expectativa obsoleta `78/44/66/47 px` por la retícula R5A `70/36/58/40 px`; el deployment `dpl_8SSK4fASsW8PBGnPasaK7gP8gT37` evidenció el fallo y fue rechazado antes de mover el alias LAB.
 
-- 2026-12-02 · La orden expresa del propietario acota la excepción del registro V378 al tope de cuatro jugadores; la locución de resultados limita su recorrido a esos cuatro. Preview de Guatemala, sin cambios a Producción, voz de caddie ni scores por voz.
+- Autorización registrada en: `Intocables/APROBACION_FISICA_REGISTRO_SCORES_V378.json` y `Intocables/CONFIRMACION_ESCRITA_V378.md`.

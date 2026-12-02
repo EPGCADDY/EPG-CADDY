@@ -610,4 +610,4 @@ El **24 de agosto de 2026** se auditan todas las pantallas y rutas desde la base
 - Corrección APP-32–37: Historial, vacío, filtros, eliminación y Estadísticas comparten área segura, superficies grafito, controles de 52 px, retículas contenidas y ritmo móvil homogéneo; la auditoría maestra incorpora `test-v407-r5a-history-visual-system.mjs` como paquete 124.
 - Regresión R5A: `test-v260-round-points-player-return.mjs` se sincroniza con la retícula móvil contenida de seis columnas; el primer build `dpl_8SSK4fASsW8PBGnPasaK7gP8gT37` queda rechazado y no sustituye el alias LAB hasta publicar el árbol corregido.
 
-- 2026-12-02 · Orden expresa para Preview Guatemala: tope de cuatro jugadores y locución de resultados de esos cuatro. Registro V378 actualizado solo en el alcance autorizado; Producción, voz de caddie y scores por voz intactos.
+- Autorización registrada en: `Intocables/APROBACION_FISICA_REGISTRO_SCORES_V378.json` y `Intocables/CONFIRMACION_ESCRITA_V378.md`.
