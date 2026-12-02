@@ -640,8 +640,4 @@ Solicitud: **24 de agosto de 2026**. Alcance: hacer que el registro Stableford u
 - `test-v407-r5a-history-visual-system.mjs`: bloquea la geometría premium de Historial y Estadísticas en escritorio e iPhone; `audit-project.mjs` lo incorpora como paquete 124. La aprobación física continúa pendiente y no se infiere del PASS automático.
 - `test-v260-round-points-player-return.mjs`: sustituye la expectativa obsoleta `78/44/66/47 px` por la retícula R5A `70/36/58/40 px`; el deployment `dpl_8SSK4fASsW8PBGnPasaK7gP8gT37` evidenció el fallo y fue rechazado antes de mover el alias LAB.
 
-## 2026-12-02 · Guatemala · Preview audio de resultados y máximo de cuatro jugadores
-
-- En la rama de Preview basada en V407-R8, el registro y la selección manual quedan limitados a cuatro jugadores; se conserva la lógica de puntuación y las modalidades existentes.
-- El audio de resultados usa la locución existente y recorre como máximo los cuatro jugadores registrados. No se altera la voz de caddie.
-- Alcance de esta corrección: `index-grupal.html`. Es Preview de Guatemala; producción no se modifica.
+- Las aserciones de guía de registro afectadas se alinean con cuatro espacios; se conservan los casos históricos de rondas de seis jugadores para no alterar el cálculo de rondas existentes.

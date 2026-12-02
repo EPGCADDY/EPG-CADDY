@@ -11,7 +11,7 @@ assert.match(clearSource,/deleteRoundFromArchive\(removedRoundId\)/,"BORRAR TODO
 for(const key of ["ACTIVE_ROUND_KEY","STORAGE_KEY","STORAGE_BACKUP_KEY","MATCH_PLAY_ACTIVE_KEY","FOUR_BALL_ACTIVE_KEY","STABLEFORD_ACTIVE_KEY"])assert.match(clearSource,new RegExp(key),`BORRAR TODO debe limpiar ${key}`);
 assert.match(clearSource,/localStorage\.setItem\(PRINCIPAL_RESET_KEY,"1"\)/);
 assert.match(clearSource,/round=blankRound\(\)/);
-assert.match(clearSource,/draftPlayers=\[\];[\s\S]*?manualDraftRows=Array\.from\(\{length:6\},\(\)=>emptyManualDraftRow\(\)\);[\s\S]*?clearDraftState\(\);[\s\S]*?renderDraft\(\);/);
+assert.match(clearSource,/draftPlayers=\[\];[\s\S]*?manualDraftRows=Array\.from\(\{length:4\},\(\)=>emptyManualDraftRow\(\)\);[\s\S]*?clearDraftState\(\);[\s\S]*?renderDraft\(\);/);
 assert.match(html,/\$\("clearAllRegistration"\)\.addEventListener\("click",clearAllRegistrationPlayers\)/);
 assert.match(html,/clearButton\.onclick=\(\)=>\{if\(locked\)return;clearAllRegistrationPlayers\(\)\}/);
 assert.match(html,/manual\.querySelector\("#roundManualTitle"\)\.textContent=`CONTROL MANUAL · \$\{stable\?"STABLEFORD":isFourBallRound\(\)\?"FOUR BALL":isMatchPlayRound\(\)\?"MATCH PLAY":isUniversalesRound\(\)\?"UNIVERSALES":"GENERAL"\}`/,
