@@ -613,3 +613,5 @@ El **24 de agosto de 2026** se auditan todas las pantallas y rutas desde la base
 - Autorización registrada en: `Intocables/APROBACION_FISICA_REGISTRO_SCORES_V378.json` y `Intocables/CONFIRMACION_ESCRITA_V378.md`.
 
 - Las comprobaciones antiguas del registro general se alinean con el tope autorizado de cuatro; las rondas históricas existentes no cambian.
+
+- Pruebas de registro alineadas con el límite autorizado: `test-course-catalog.mjs` y `test-v255-player-registration-boxes-codes.mjs`.
