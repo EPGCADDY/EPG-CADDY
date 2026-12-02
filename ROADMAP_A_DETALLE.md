@@ -2291,3 +2291,6 @@ Archivos de esta versión:
 - `test-v407-r24c-public-pwa-bootstrap.mjs` verifica origen, query, preset y ausencia visible de WhatsApp.
 - Producción y rama de integración R252 intactas. El micrófono físico Safari requiere validación en el dispositivo.
 - Archivos: `index-grupal.html`, `pwa-launch.html`, `service-worker.js`, `release.json`, `test-v407-r24c-public-pwa-bootstrap.mjs`, `ROADMAP_A_DETALLE.md`, `ROADMAP_OVERALL.md`, `CONTROL_PROYECTO_SCIRE/INVENTARIOS_V311.lock.json`.
+
+
+R253 inventory seal correction: digest recomputed in Git path sort order; no application behavior changed. Updated files: ROADMAP_A_DETALLE.md, ROADMAP_OVERALL.md, CONTROL_PROYECTO_SCIRE/INVENTARIOS_V311.lock.json.
