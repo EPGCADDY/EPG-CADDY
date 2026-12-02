@@ -667,3 +667,4 @@ Solicitud: **24 de agosto de 2026**. Alcance: hacer que el registro Stableford u
 - `test-stableford-ui.mjs` verifica cuatro plazas en el registro general; el formulario Stableford mantiene su flujo independiente.
 
 - Control Stableford UI: la prueba verifica el máximo de cuatro espacios del registro general, con Stableford independiente.
+- V407-R8 Preview: se corrige la prueba de cuatro espacios generales; el formulario Stableford mantiene sus seis jugadores independientes.
