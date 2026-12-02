@@ -651,3 +651,5 @@ El **24 de agosto de 2026** se auditan todas las pantallas y rutas desde la base
 - JR910-ENLACE-FINAL: URL de Guatemala lista para Safari con San Isidro, cuatro espacios, Mateo Castillo y categoría/marcas JR 9–10; vigencia 96 horas.
 
 - JR910-PREVIEW: acceso Safari por el mismo enlace, con audio GT y datos locales por dispositivo; etiqueta Jr 9–10 mantiene el yardaje Plateado del campo.
+
+- JR910-PUBLISH: enlace para Safari con precarga Jr 9–10, cuatro plazas y persistencia local por dispositivo.

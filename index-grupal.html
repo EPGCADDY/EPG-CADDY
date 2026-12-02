@@ -5541,8 +5541,6 @@ $("mandatoryUpdateButton").addEventListener("click",installMandatoryUpdate);
 setTimeout(syncPublishedAppVersion,1200);
 setInterval(syncPublishedAppVersion,30000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(syncPublishedAppVersion,800)});
-</script>
-<script>
 (()=>{try{
   if(new URLSearchParams(location.search).get("jr910_preview")!=="1")return;
   SAN_ISIDRO_TEES.Plateado.label="JR 9–10";
@@ -5557,5 +5555,6 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout
   renderDraft();
 }catch(error){console.error("JR910_PREVIEW_SETUP",error)}})();
 </script>
+
 </body>
 </html>

@@ -681,3 +681,5 @@ Solicitud: **24 de agosto de 2026**. Alcance: hacer que el registro Stableford u
 - JR910-ENLACE-FINAL: precarga San Isidro, cuatro espacios, Mateo Castillo y categoría/marcas JR 9–10; acceso temporal de 96 horas.
 
 - JR910-PREVIEW: etiqueta Jr 9–10 usa el tee Plateado oficial de San Isidro sin ampliar el catálogo general; precarga de Mateo y tres casillas vacías.
+
+- JR910-PUBLISH: Safari abre el mismo origen; audio GT activo y cada dispositivo conserva su ronda; etiqueta Jr 9–10 sobre yardaje Plateado.
