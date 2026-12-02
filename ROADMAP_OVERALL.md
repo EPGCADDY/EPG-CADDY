@@ -643,3 +643,5 @@ El **24 de agosto de 2026** se auditan todas las pantallas y rutas desde la base
 - Regresión de prueba V407-R8: se corrige la expresión del gate de precarga para verificar exactamente cuatro espacios y el bloqueo del quinto.
 - V407-R8: tope General de cuatro en nuevas altas; Stableford conserva su flujo independiente hasta seis y el historial no se modifica.
 - `test-v263-compact-players-back-button.mjs`: General bloquea la quinta alta; Stableford conserva la sexta y el botón ATRÁS no altera los scores.
+
+- V407-R8-JR910: enlace de Preview limitado a 4 jugadores y precargado para San Isidro, Jr 9–10, Mateo Castillo más tres espacios vacíos; etiqueta JR 9–10 enlazada al set Plateado vigente.
