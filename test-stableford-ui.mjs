@@ -25,7 +25,7 @@ assert.match(html,/names\.slice\(0,6\)/);
 assert.match(html,/handicap:0,tee:cfg\.tee/);
 assert.match(html,/stablefordTeeLabel\(cfg\)/);
 assert.match(html,/row\("gross","GROSS",true\).*row\("points","PUNTOS",false\)/s);
-assert.match(html,/Array\.from\(\{length:6\}/);
+assert.equal((html.match(/data-stableford-name="[0-5]"/g)||[]).length,6);
 assert.match(html,/GSCStableford\.pointsFor\(v\.gross,PAR\[v\.hole-1\]\)/);
 assert.match(html,/function stablefordGrossAt\(tokens,start,hole\)\{return readOperationalScoreAt\(tokens,start,hole\)\}/);
 for(const phrase of ['["sin","score"]','["no","informo"]','["ponle","cero"]','["no","le","anotes"]','["equis"]'])assert.ok(html.includes(phrase),`Falta vocabulario Stableford común: ${phrase}`);

@@ -659,3 +659,5 @@ Solicitud: **24 de agosto de 2026**. Alcance: hacer que el registro Stableford u
 - Sello V311 refrescado con orden de rutas Git; inventario de esta versión actualizado para el Preview V407-R8.
 
 - V407-R8: únicamente audio de resultados y máximo cuatro jugadores en el registro general; sello y roadmap reflejan el Preview.
+
+- Pruebas alineadas: alta general hasta cuatro; Stableford conserva sus seis casillas de jugadores.

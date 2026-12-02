@@ -15,7 +15,7 @@ assert.doesNotMatch(html,/function openFreshStablefordSetup\(\)[\s\S]*?localStor
 assert.doesNotMatch(html,/localStorage\.removeItem\(ROUND_ARCHIVE_KEY\)/);
 assert.doesNotMatch(html,/localStorage\.removeItem\(STABLEFORD_SERIES_KEY\)/);
 assert.match(html,/function roundManualPlayerRows\(selectedHole\)/);
-assert.match(html,/Array\.from\(\{length:6\},\(_,i\)=>/);
+assert.match(html,/Array\.from\(\{length:4\},\(_,i\)=>/);
 assert.equal((html.match(/<input[^>]+data-stableford-name="[0-5]"/g)||[]).length,6);
 assert.match(html,/function updateStablefordSetupValidity/);
 assert.match(html,/REGISTRA DE 1 A 6 JUGADORES/);
