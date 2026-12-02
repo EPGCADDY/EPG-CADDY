@@ -673,3 +673,5 @@ Solicitud: **24 de agosto de 2026**. Alcance: hacer que el registro Stableford u
 - Regresión de prueba V407-R8: se corrige la expresión del gate de precarga para verificar exactamente cuatro espacios y el bloqueo del quinto.
 - V407-R8: tope General de cuatro en nuevas altas; Stableford conserva su flujo independiente hasta seis y el historial no se modifica.
 - `test-v263-compact-players-back-button.mjs`: General bloquea la quinta alta; Stableford conserva la sexta y el botón ATRÁS no altera los scores.
+
+- V407-R8-JR910: Preview de Guatemala con San Isidro, cuatro espacios precargados (Mateo Castillo y tres vacíos), categoría y etiqueta de marcas JR 9–10; las yardas usan el juego Plateado existente.
