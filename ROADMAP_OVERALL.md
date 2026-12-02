@@ -619,3 +619,5 @@ El **24 de agosto de 2026** se auditan todas las pantallas y rutas desde la base
 - Continuidad con V407-R8; cambio acotado a audio de resultados y a cuatro espacios de registro general. Validación de rondas históricas de hasta seis jugadores permanece intacta.
 
 - `test-v290-brand-icons-cleanup.mjs`: instrucción General actualizada al tope de cuatro; Stableford conserva su guía independiente de seis.
+
+- La guía Four Ball del registro general muestra solo VERDE (1–2) y ORO (3–4); no anuncia jugadores 5–6 como opciones nuevas.
