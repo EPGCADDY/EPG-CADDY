@@ -3962,7 +3962,7 @@ function openCurrentRoundDataEditor(){
   if(!round.configured)return openNewRoundDraft();
   if(round.provisional)return openNewRoundDraft();
   if(round.mode==="four_ball")return openSetup("correction");
-  return openSetup(round.mode==="match_play"?"correction":round.players.length<6?"add":"correction");
+  return openSetup(round.mode==="match_play"?"correction":round.players.length<4?"add":"correction");
 }
 function openNewRoundDraft(){
   // NUEVA RONDA conserva la ronda anterior únicamente en HISTORIAL y limpia
