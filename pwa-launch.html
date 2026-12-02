@@ -16,7 +16,7 @@
     return '?'+saved.toString();
   }
   function validSavedPreview(query){
-    try{return normalizedPreview(new URLSearchParams(String(query||'').replace(/^\?/,'')}))}catch{return ''}
+    try{return normalizedPreview(new URLSearchParams(String(query||'').replace(/^\?/,'')))}catch{return ''}
   }
   function mergePreview(query,remembered){
     const current=validSavedPreview(query);
