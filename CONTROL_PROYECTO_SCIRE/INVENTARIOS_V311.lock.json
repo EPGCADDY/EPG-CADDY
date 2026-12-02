@@ -1,8 +1,8 @@
 {
   "version": "R256-LAB-RELEASE",
-  "generatedAt": "2026-12-02T22:24:00Z",
+  "generatedAt": "2026-12-02T22:26:00Z",
   "sourceFileCount": 965,
-  "sourceDigest": "31d2472c0fc26fb02dea37bfc1e50fe92697abb452ee7d1e866e79da4d596a18",
+  "sourceDigest": "9f632c6a44cf6793e595b4e9748bd9f2a04378767db03230b3f6a7f0387ae48d",
   "outputs": [
     {
       "name": "Inventario_Golf_Score_Card_GT_OVERALL_V311.pdf",
@@ -20,4 +20,4 @@
       "sha256": "62955dd9ec44cc4599d9370ed91473d810836211de3ebdda007a1e2161c53b11"
     }
   ]
-}\n
+}

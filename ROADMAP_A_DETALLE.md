@@ -1704,11 +1704,13 @@ El paquete nativo falló porque `scripts/build-mobile-web.mjs` todavía copiaba 
 
 
 R173 WhatsApp same-tab test follow-up · 6 octubre 2026
-CI de f1dcc40 confirmó todos los gates hasta la regresión nueva, que esperaba los dos caracteres `\\n` aunque el handler produce el salto de línea real. La expectativa se corrigió para verificar `Grupo FRIENDS`, salto de línea y `Código: W2RE4FG8GH`. No cambia el comportamiento de la aplicación.
+CI de f1dcc40 confirmó todos los gates hasta la regresión nueva, que esperaba los dos caracteres `\
+` aunque el handler produce el salto de línea real. La expectativa se corrigió para verificar `Grupo FRIENDS`, salto de línea y `Código: W2RE4FG8GH`. No cambia el comportamiento de la aplicación.
 
 
 R173 WhatsApp same-tab test follow-up · 6 octubre 2026
-CI de f1dcc40 confirmó los gates de código; la regresión añadida esperaba los dos caracteres `\\n` aunque el handler produce un salto de línea real. Se corrigió la expectativa para comprobar el texto de invitación con su salto de línea real. Se vuelve a sellar el inventario de fuentes.
+CI de f1dcc40 confirmó los gates de código; la regresión añadida esperaba los dos caracteres `\
+` aunque el handler produce un salto de línea real. Se corrigió la expectativa para comprobar el texto de invitación con su salto de línea real. Se vuelve a sellar el inventario de fuentes.
 
 
 ## R174 · Registro inicial sin excepción en navegador web · 6 octubre 2026
@@ -1967,10 +1969,12 @@ Se ajusta `test-r177-cross-device-admin.mjs`: el relay de grupo privado sigue cu
 
 | Archivo | Cambio |
 |---|---|
-| `access.html` | El mensaje de `COMPARTIR APP 48 HORAS` ya no dice EPG; se arma en varias líneas con `join("\n")` y deja la URL sola para que WhatsApp la muestre como enlace tocable. |
+| `access.html` | El mensaje de `COMPARTIR APP 48 HORAS` ya no dice EPG; se arma en varias líneas con `join("
+")` y deja la URL sola para que WhatsApp la muestre como enlace tocable. |
 | `live-view.js`, `event-administration-ui.js` | En `RESULTADOS ACUMULADOS`, el cuadro relativo dice sólo `+/-`; `+/- POR HOYO` se conserva sólo en la fila de hoyos. |
 | `live.html` | Sube el cache de `live-view.js` a `20261008-R232` para publicar la tarjeta Live actualizada. |
-| `test-r230-owner-access-48h-only.mjs` | Bloquea que vuelva el texto EPG o el `\n` literal pegado al enlace. |
+| `test-r230-owner-access-48h-only.mjs` | Bloquea que vuelva el texto EPG o el `
+` literal pegado al enlace. |
 | `release.json`, `index-grupal.html`, `service-worker.js` | Identidad R232 y caché PWA nueva para publicar la corrección. |
 
 ## R233 · etiqueta +/- acumulado en Live · 8 octubre 2026
@@ -2322,4 +2326,5 @@ R253 inventory seal correction: digest recomputed in Git path sort order; no app
 - Se replica en Guatemala el guardado de contexto de Golf Tour en el lanzador PWA: parámetros del preview, almacenamiento persistente y cookie de arranque independiente.
 - El manifiesto abre el preview San Isidro JR 9/10 también desde el icono agregado a Inicio.
 - El subtítulo de datos de jugadores ya no menciona WhatsApp. Se preservan el audio y el resto del recorrido existente.
-\n- Archivos de Guatemala intervenidos: index-grupal.html, pwa-launch.html, manifest.webmanifest, service-worker.js, release.json y test-v407-r24c-public-pwa-bootstrap.mjs; sello: CONTROL_PROYECTO_SCIRE/INVENTARIOS_V311.lock.json.\n
+
+- Archivos de Guatemala intervenidos: index-grupal.html, pwa-launch.html, manifest.webmanifest, service-worker.js, release.json y test-v407-r24c-public-pwa-bootstrap.mjs; sello: CONTROL_PROYECTO_SCIRE/INVENTARIOS_V311.lock.json.
