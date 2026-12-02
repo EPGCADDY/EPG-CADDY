@@ -2288,3 +2288,5 @@ Archivos de esta versión:
 - Criterio de revisión del Preview: cuatro nombres registrados generan cuatro filas visibles; audio de resultados sigue usando `GSCDeviceClosures`; no cambia Producción.
 
 - Included in same Preview release commit as `index-grupal.html` and inventory seal.
+
+- Ajuste de Guatemala: máximo de cuatro jugadores en el alta manual, roster y validación; mensajes de modalidad alineados. Audio de resultados conserva `GSCDeviceClosures`.

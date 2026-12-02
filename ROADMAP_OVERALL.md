@@ -2379,3 +2379,5 @@ Archivos de esta versión:
 - Preview aislado desde R252. Producción permanece intacta.
 
 - Included in same Preview release commit as `index-grupal.html` and inventory seal.
+
+- Guatemala Score Card: límite de cuatro jugadores en el registro y validación; audio de resultados conserva la ruta local `GSCDeviceClosures`. Preview aislado; Producción intacta.
