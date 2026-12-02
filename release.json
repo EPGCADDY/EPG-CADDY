@@ -1,8 +1,8 @@
 {
-  "release": "20261202-R255",
-  "label": "R255",
+  "release": "20261202-R256",
+  "label": "R256",
   "published": "2026-12-02",
-  "version": "R255-JR910-LINK-SCOPED-PERSISTENCE",
-  "generatedAt": "2026-12-02T21:13:00Z",
+  "version": "R256-JR910-HOME-SCREEN-RESTORE",
+  "generatedAt": "2026-12-02T22:20:00Z",
   "candidate": true
 }

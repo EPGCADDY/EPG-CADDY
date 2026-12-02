@@ -5,7 +5,7 @@
   "description": "Laboratorio independiente Golf Score Card GT.",
   "lang": "es-GT",
   "dir": "ltr",
-  "start_url": "/pwa-launch.html",
+  "start_url": "/pwa-launch.html?jr910_preview=1&jr910_preview_id=san-isidro-jr910-mateo",
   "scope": "/",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],

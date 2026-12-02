@@ -1,10 +1,60 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Golf Score Card GT</title></head><body style="margin:0;background:#000;color:#31ff00;font-family:Arial;display:grid;place-items:center;min-height:100vh;font-weight:900">ABRIENDO…<script>
-// This network entry is already used by installed R147.2.4 apps. Prepare the
-// delivery worker before entering their approved cached card; do not approve
-// a new app release, clear storage, or send an existing round to registration.
+// Preserve JR 9/10 preview context when Safari launches the installed home-screen app.
 (function(){
+  const PREVIEW_COOKIE='gscg_gt_jr910_start';
+  const PREVIEW_STORAGE_KEY='gscg_gt_jr910_start_persistent';
   let opened=false;
-  function openCard(){if(opened)return;opened=true;clearTimeout(deadline);const target=new URL('/index-grupal.html',location.origin);target.searchParams.set('source','pwa');target.searchParams.set('launch',String(Date.now()));const incoming=new URLSearchParams(location.search);if(incoming.get('jr910_preview')==='1'){target.searchParams.set('jr910_preview','1');target.searchParams.set('jr910_preview_id',incoming.get('jr910_preview_id')||'san-isidro-jr910-mateo')}location.replace(target.href)}
+  const standalone=()=>navigator.standalone===true||window.matchMedia('(display-mode: standalone)').matches;
+  function normalizedPreview(params){
+    if(params.get('jr910_preview')!=='1')return '';
+    const saved=new URLSearchParams();
+    saved.set('jr910_preview','1');
+    const id=(params.get('jr910_preview_id')||'san-isidro-jr910-mateo').replace(/[^a-z0-9_-]/gi,'').slice(0,64)||'san-isidro-jr910-mateo';
+    saved.set('jr910_preview_id',id);
+    const share=params.get('_vercel_share');
+    if(share)saved.set('_vercel_share',share);
+    return '?'+saved.toString();
+  }
+  function validSavedPreview(query){
+    try{return normalizedPreview(new URLSearchParams(String(query||'').replace(/^\?/,'')}))}catch{return ''}
+  }
+  function mergePreview(query,remembered){
+    const current=validSavedPreview(query);
+    const previous=validSavedPreview(remembered);
+    if(!current)return previous;
+    if(!previous)return current;
+    const a=new URLSearchParams(current.slice(1)),b=new URLSearchParams(previous.slice(1));
+    if(!a.get('_vercel_share')&&b.get('_vercel_share'))a.set('_vercel_share',b.get('_vercel_share'));
+    return '?'+a.toString();
+  }
+  function readRememberedPreview(){
+    try{return validSavedPreview(localStorage.getItem(PREVIEW_STORAGE_KEY)||'')}catch{return ''}
+  }
+  function rememberPreview(query){
+    const valid=mergePreview(query,readRememberedPreview());
+    if(!valid)return;
+    try{localStorage.setItem(PREVIEW_STORAGE_KEY,valid)}catch{}
+    document.cookie=PREVIEW_COOKIE+'='+encodeURIComponent(valid)+'; Max-Age=1800; Path=/; SameSite=Lax; Secure';
+  }
+  function takeSavedPreview(){
+    const match=document.cookie.split('; ').find(item=>item.startsWith(PREVIEW_COOKIE+'='));
+    if(!match)return '';
+    document.cookie=PREVIEW_COOKIE+'=; Max-Age=0; Path=/; SameSite=Lax; Secure';
+    try{return validSavedPreview(decodeURIComponent(match.slice(PREVIEW_COOKIE.length+1)))}catch{return ''}
+  }
+  function openCard(){
+    if(opened)return;
+    opened=true;clearTimeout(deadline);
+    const params=new URL(location.href).searchParams;
+    let query=normalizedPreview(params);
+    if(standalone())query=mergePreview(query,takeSavedPreview()||readRememberedPreview());
+    if(query)rememberPreview(query);
+    const target=new URL('/index-grupal.html',location.origin);
+    target.searchParams.set('source','pwa');
+    target.searchParams.set('launch',String(Date.now()));
+    if(query)new URLSearchParams(query.slice(1)).forEach((value,key)=>target.searchParams.set(key,value));
+    location.replace(target.href);
+  }
   const deadline=setTimeout(openCard,8000);
   if(!('serviceWorker' in navigator)){openCard();return}
   (async()=>{

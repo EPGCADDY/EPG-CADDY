@@ -2407,3 +2407,8 @@ R253 inventory seal correction: digest recomputed in Git path sort order; no app
 - La única URL usa `jr910_preview_id` propio. WhatsApp continúa oculto durante registro y reapertura; se conserva el audio.
 - En pantalla y tarjeta compartida se muestra `SCORE`; se retiran las filas de neto y hándicap cero, junto con columnas de neto/hándicap del resumen.
 - La fila `+ / −` mantiene diferencia acumulada contra par. La regresión `test-cumulative-hole-result.mjs` pasó en la rama base y protege el acumulado por hoyo y el cruce 9→10.
+
+## R256 · Persistencia del preview instalado JR 9/10
+- Se replica en Guatemala el guardado de contexto de Golf Tour en el lanzador PWA: parámetros del preview, almacenamiento persistente y cookie de arranque independiente.
+- El manifiesto abre el preview San Isidro JR 9/10 también desde el icono agregado a Inicio.
+- El subtítulo de datos de jugadores ya no menciona WhatsApp. Se preservan el audio y el resto del recorrido existente.
