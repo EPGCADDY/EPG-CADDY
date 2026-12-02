@@ -2400,3 +2400,10 @@ R253 inventory seal correction: digest recomputed in Git path sort order; no app
 - La precarga San Isidro / JR 9/10 conserva a Mateo Castillo primero y tres filas vacías; ahora las cuatro filas muestran hándicap 0 y el texto del campo nombre queda blanco uniforme.
 - Se mantiene persistencia local aislada por `jr910_preview_id`, guardado al ocultar/cerrar Safari y restauración al reabrir la misma tarjeta. WhatsApp permanece oculto en este preview; el audio de la app no cambia.
 - Cambios limitados a `index-grupal.html`, `service-worker.js` y `release.json`; producción y Tour no cambian.
+
+
+### R255 · Alcance final del preview JR 9/10 · 2 diciembre 2026
+
+- La única URL usa `jr910_preview_id` propio. WhatsApp continúa oculto durante registro y reapertura; se conserva el audio.
+- En pantalla y tarjeta compartida se muestra `SCORE`; se retiran las filas de neto y hándicap cero, junto con columnas de neto/hándicap del resumen.
+- La fila `+ / −` mantiene diferencia acumulada contra par. La regresión `test-cumulative-hole-result.mjs` pasó en la rama base y protege el acumulado por hoyo y el cruce 9→10.

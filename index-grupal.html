@@ -2973,8 +2973,8 @@ function playerBlock(p,slot){
  const base=(label,cells,front,back,total,idx)=>`<tr>${idx===0?`<td rowspan="${rowspan}" class="player-name" data-audio-player="1" data-player-id="${escapeHtml(p.id)}" role="cell" style="color:#fff"><button type="button" class="player-audio-button" data-player-audio-id="${escapeHtml(p.id)}" aria-label="Escuchar resultado acumulado de ${escapeHtml(p.name)}">${nameContent}</button></td>`:""}<td class="concept">${label}</td>${cells.slice(0,9).map(v=>`<td>${v}</td>`).join("")}<td>${front}</td>${cells.slice(9).map((v,j)=>`<td class="${label==="YDS"&&j===0?"yds10-cell":""}">${v}${label==="YDS"&&j===0?`<span class="yds10-name${playerHole10AliasClass(p)}" style="color:${tee.color}">${yds10NameSafe(playerHole10Label(p))}</span>`:""}</td>`).join("")}<td>${back}</td><td>${total}</td></tr>`;
  const yds=base("YDS",tee.yds,tee.front,tee.back,tee.total,0);
  const hcpCell=(h)=>{const i=h-1,st=strokesOnHole(p.handicap,h,si),strokeClass=st<0?"stroke-give":st===2?"stroke2":st>=3?"stroke3":"",giveClass=st<0,style=giveClass?"":` style="color:${tee.color}"`,circle=st?`<span class="hcp-stroke-circle ${giveClass?"hcp-stroke-give":""}"${style} title="${giveClass?"Entrega tiro":"Recibe tiro"}">${si[i]}</span>`:si[i];return`<td class="hcp-cell ${strokeClass}">${circle}</td>`};
- const hcp=`<tr class="player-block"><td class="concept">HDCP</td>${FRONT.map(h=>hcpCell(h)).join("")}<td>-</td>${BACK.map(h=>hcpCell(h)).join("")}<td>-</td><td>-</td></tr>`;
- const tr=(k)=>`<tr><td class="concept">${k==="gross"?"GROSS":k==="net"?"NETO":"+ / -"}</td>${FRONT.map(h=>scoreCell(h,k)).join("")}<td class="${k==="diff"&&tf.count?resultClass(tf.net-tf.par):""}">${tv(tf,k)}</td>${BACK.map(h=>scoreCell(h,k)).join("")}<td class="${k==="diff"&&tb.count?resultClass(tb.net-tb.par):""}">${tv(tb,k)}</td><td class="${k==="diff"&&tt.count?resultClass(tt.net-tt.par):""}">${tv(tt,k)}</td></tr>`;
+ const hcp=`<tr class="player-block gsc-score-hcp-row"><td class="concept">HDCP</td>${FRONT.map(h=>hcpCell(h)).join("")}<td>-</td>${BACK.map(h=>hcpCell(h)).join("")}<td>-</td><td>-</td></tr>`;
+ const tr=(k)=>{if(JR910_PREVIEW&&k==="net")return"";const label=JR910_PREVIEW&&k==="gross"?"SCORE":k==="gross"?"GROSS":k==="net"?"NETO":"+ / -";return`<tr class="${k==="net"?"gsc-score-net-row":""}"><td class="concept">${label}</td>${FRONT.map(h=>scoreCell(h,k)).join("")}<td class="${k==="diff"&&tf.count?resultClass(tf.net-tf.par):""}">${tv(tf,k)}</td>${BACK.map(h=>scoreCell(h,k)).join("")}<td class="${k==="diff"&&tb.count?resultClass(tb.net-tb.par):""}">${tv(tb,k)}</td><td class="${k==="diff"&&tt.count?resultClass(tt.net-tt.par):""}">${tv(tt,k)}</td></tr>`};
  return`<tbody class="player-block" data-slot="${slot}">${yds}${slot===1?firstPlayerSpacer():""}${hcp}${tr("gross")}${tr("net")}${tr("diff")}</tbody>`
 }
 function isRoundComplete(){return !!(!round.provisional&&round.configured&&round.players.length&&round.players.every(p=>requiredHolesForPlayer(p,ALL).every(h=>{const s=p.holes[h];return!!s&&!isOmittedScore(s)&&Number.isInteger(s.gross)})))}
@@ -4477,11 +4477,14 @@ dateSetup();
 if(window.GSC_GUEST_ACCESS){enforceGuestAccess();setInterval(enforceGuestAccess,15000);navigator.serviceWorker?.getRegistrations?.().then(registrations=>registrations.forEach(registration=>registration.unregister())).catch(()=>{});document.getElementById("installAppButton")?.remove();document.getElementById("installAppOverlay")?.remove()}
 // La entrada explícita abre Registro sin borrar la ronda activa. La sustitución
 // continúa ocurriendo únicamente después de confirmar INICIAR RONDA.
-if(JR910_PREVIEW&&!isRecoverableStoredRound(round)){
+if(JR910_PREVIEW){
   document.body.classList.add("jr910-preview");
   const previewStyle=document.createElement("style");
-  previewStyle.textContent="body.jr910-preview .draft-whatsapp-field,body.jr910-preview .stableford-whatsapp-field{display:none!important}body.jr910-preview #sendFinalCardPlayers{display:none!important}body.jr910-preview .draft-name-input{color:#fff!important}";
+  previewStyle.textContent="body.jr910-preview .draft-whatsapp-field,body.jr910-preview .stableford-whatsapp-field{display:none!important}body.jr910-preview #sendFinalCardPlayers{display:none!important}body.jr910-preview .draft-name-input{color:#fff!important}body.jr910-preview .scorecard .gsc-score-hcp-row,body.jr910-preview .scorecard .gsc-score-net-row,body.jr910-preview .scorecard .player-hcp{display:none!important}body.jr910-preview #summaryHeadRow th:nth-child(n+5),body.jr910-preview #summaryBody td:nth-child(n+5),body.jr910-preview #finalSummaryHeadRow th:nth-child(n+5),body.jr910-preview #finalSummaryBody td:nth-child(n+5){display:none!important}";
   document.head.appendChild(previewStyle);
+  for(const id of ["summaryHeadRow","finalSummaryHeadRow"]){const row=document.getElementById(id);if(row)for(const cell of row.querySelectorAll("th"))cell.textContent=cell.textContent.replace(/\\bGROSS\\b/g,"SCORE")}
+}
+if(JR910_PREVIEW&&!isRecoverableStoredRound(round)){
   openSetup("new");
   draftCourse="san_isidro";draftRoundMode="general";draftPlayers=[];draftTournament=null;
   activateCourse(draftCourse);
