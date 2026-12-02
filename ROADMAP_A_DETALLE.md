@@ -641,3 +641,5 @@ Solicitud: **24 de agosto de 2026**. Alcance: hacer que el registro Stableford u
 - `test-v260-round-points-player-return.mjs`: sustituye la expectativa obsoleta `78/44/66/47 px` por la retícula R5A `70/36/58/40 px`; el deployment `dpl_8SSK4fASsW8PBGnPasaK7gP8gT37` evidenció el fallo y fue rechazado antes de mover el alias LAB.
 
 - Autorización registrada en: `Intocables/APROBACION_FISICA_REGISTRO_SCORES_V378.json` y `Intocables/CONFIRMACION_ESCRITA_V378.md`.
+
+- Las comprobaciones antiguas del registro general se alinean con el tope autorizado de cuatro; las rondas históricas existentes no cambian.

@@ -611,3 +611,5 @@ El **24 de agosto de 2026** se auditan todas las pantallas y rutas desde la base
 - Regresión R5A: `test-v260-round-points-player-return.mjs` se sincroniza con la retícula móvil contenida de seis columnas; el primer build `dpl_8SSK4fASsW8PBGnPasaK7gP8gT37` queda rechazado y no sustituye el alias LAB hasta publicar el árbol corregido.
 
 - Autorización registrada en: `Intocables/APROBACION_FISICA_REGISTRO_SCORES_V378.json` y `Intocables/CONFIRMACION_ESCRITA_V378.md`.
+
+- Las comprobaciones antiguas del registro general se alinean con el tope autorizado de cuatro; las rondas históricas existentes no cambian.

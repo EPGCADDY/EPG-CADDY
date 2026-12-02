@@ -12,6 +12,6 @@ assert.match(html,/country_club:\{name:"Country Club",displayName:"GUATEMALA COU
 assert.ok(!html.includes('TEESS'),'La forma TEESS está prohibida');
 assert.ok(!html.includes('player-registration-guide'),'Las tres falsas casillas de registro deben estar eliminadas');
 assert.ok(!html.includes('NOMBRE / HDCP - MARCAS - TEES'),'El rótulo engañoso de las falsas casillas debe estar eliminado');
-assert.match(html,/<div class="newbie-guide-player">HASTA 6 JUGADORES<\/div>/,'La guía vigente debe informar el límite real sin recuperar las falsas casillas');
-assert.ok(html.includes('if(!Array.isArray(players)||players.length<1||players.length>6)'),'La validación funcional debe conservar el límite de seis jugadores');
+assert.match(html,/<div class="newbie-guide-player">HASTA 4 JUGADORES<\/div>/,'La guía vigente debe informar el límite real sin recuperar las falsas casillas');
+assert.ok(html.includes('if(!Array.isArray(players)||players.length<1||players.length>4)'),'La validación funcional debe conservar el límite de seis jugadores');
 console.log('PASS catálogo y registro V170');
