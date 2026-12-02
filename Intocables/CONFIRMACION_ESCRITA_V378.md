@@ -18,3 +18,8 @@ Queda terminantemente prohibido modificar, reemplazar, reinterpretar o “mejora
 El tiempo de **22 segundos de Comunicación Universal está rechazado** y queda expresamente fuera de esta aprobación y de este blindaje.
 
 La fuente vigente debe coincidir byte por byte con el archivo servidor de voz autorizado, SHA-256 `96e18c1956f72e5dc7028c76936d54c0b2290abed3745f54c19ab6402d418a01`. El 7 de septiembre de 2026 Jaime Kirste ordenó expresamente corregir únicamente la pronunciación a español latinoamericano `es-419` sin ceceo, conservar velocidad exacta `0.90` y reducir a la mitad los límites de espera de Comunicación Universal. La aprobación auditiva del candidato corregido sigue pendiente; Registro, Scores, sensibilidad y umbrales permanecen intocables. Un solo cambio no autorizado bloquea auditoría, Preview y Producción.
+
+
+## Orden expresa de Jaime Kirste · 2 de diciembre de 2026
+
+Jaime Kirste ordenó en esta conversación: «El audio y cuatro jugadores» y solicitó el Preview de Golf Score Card Guatemala. Esta orden autoriza exclusivamente limitar a cuatro los jugadores nuevos que acepta el registro y limitar a esos mismos cuatro la locución de resultados existente. No autoriza cambios a la captura/sensibilidad del micrófono, el registro de scores por voz, fórmulas de puntuación, la voz de caddie, otras modalidades ni Producción. Esta constancia registra permiso para desplegar un Preview; no afirma que el usuario ya haya dado aprobación física al resultado.
