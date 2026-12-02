@@ -623,3 +623,5 @@ El **24 de agosto de 2026** se auditan todas las pantallas y rutas desde la base
 - La guía Four Ball del registro general muestra solo VERDE (1–2) y ORO (3–4); no anuncia jugadores 5–6 como opciones nuevas.
 
 - Registro actualizado: `test-v262-provisional-optional-profile.mjs` valida cuatro espacios de alta general; Stableford conserva su flujo de seis.
+
+- Sello V311 actualizado al digest de esta versión para habilitar el Preview; los tres PDF inventariados conservan sus hashes registrados.
