@@ -2280,3 +2280,9 @@ Archivos de esta versión:
 - `test-cumulative-hole-result.mjs` verifica EVEN, colores, cambio de vuelta, corrección y hoyos omitidos.
 - `release.json` y `service-worker.js` sincronizan la versión; `CONTROL_PROYECTO_SCIRE/INVENTARIOS_V311.lock.json` sella la fuente antes de Preview.
 - El título de la tarjeta y su nombre para iPhone identifican Golf Score Card Guatemala. `scripts/build-manual-lab.mjs` ejecuta la prueba del acumulado antes de compilar.
+
+
+## Preview GT R252 · cuatro jugadores y audio de resultados · 2026-12-02
+
+- Cambio limitado a `index-grupal.html`: con cuatro jugadores registrados, el formulario no crea una quinta fila vacía; el audio mantiene la ruta y voz local de resultados existente.
+- Criterio de revisión del Preview: cuatro nombres registrados generan cuatro filas visibles; audio de resultados sigue usando `GSCDeviceClosures`; no cambia Producción.
