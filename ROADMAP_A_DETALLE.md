@@ -2312,7 +2312,7 @@ R253 inventory seal correction: digest recomputed in Git path sort order; no app
 - Cambios limitados a `index-grupal.html`, `service-worker.js` y `release.json`; producción y Tour no cambian.
 
 
-### R255 · Alcance final del preview JR 9/10 · 2 diciembre 2026
+## R255 · Alcance final del preview JR 9/10 · 2 diciembre 2026
 
 - La única URL usa `jr910_preview_id` propio. WhatsApp continúa oculto durante registro y reapertura; se conserva el audio.
 - En pantalla y tarjeta compartida se muestra `SCORE`; se retiran las filas de neto y hándicap cero, junto con columnas de neto/hándicap del resumen.
