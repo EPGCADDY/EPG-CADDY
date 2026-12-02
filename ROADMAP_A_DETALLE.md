@@ -645,3 +645,5 @@ Solicitud: **24 de agosto de 2026**. Alcance: hacer que el registro Stableford u
 - Las comprobaciones antiguas del registro general se alinean con el tope autorizado de cuatro; las rondas históricas existentes no cambian.
 
 - Pruebas de registro alineadas con el límite autorizado: `test-course-catalog.mjs` y `test-v255-player-registration-boxes-codes.mjs`.
+
+- Continuidad con V407-R8; cambio acotado a audio de resultados y a cuatro espacios de registro general. Validación de rondas históricas de hasta seis jugadores permanece intacta.
