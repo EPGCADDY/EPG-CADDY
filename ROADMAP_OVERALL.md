@@ -2430,3 +2430,9 @@ R253 inventory seal correction: digest recomputed in Git path sort order; no app
 
 - Para JR 9/10, las tarjetas global y personal presentan SCORE y el +/- acumulado por hoyo; no muestran filas NETO/HDCP y usan `—` cuando el acumulado va par.
 - Se actualizan `index-grupal.html`, `card-artifacts.js`, controles de regresión, release y sello del Preview. Las tarjetas de los demás modos conservan su formato.
+
+
+## R258 · Guatemala conserva la ronda al reabrir
+
+- `index-grupal.html`: el preview guarda la ronda activa en dos copias locales, recupera la más reciente válida al volver a abrir y borra ambas sólo al iniciar expresamente una nueva ronda.
+- Se actualizan `service-worker.js` y `release.json` para publicar R258; sello actualizado en `CONTROL_PROYECTO_SCIRE/INVENTARIOS_V311.lock.json`.

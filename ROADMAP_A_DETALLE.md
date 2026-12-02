@@ -2344,3 +2344,10 @@ R253 inventory seal correction: digest recomputed in Git path sort order; no app
 - `test-cumulative-hole-result.mjs`: fija regresión para par, acumulado, transición entre hoyos y preservación del formato estándar.
 - `service-worker.js`, `release.json` y `test-v407-r24c-public-pwa-bootstrap.mjs`: sincronizan la precarga R257 y evitan reutilizar el artefacto anterior.
 - Sello del inventario del candidato: `CONTROL_PROYECTO_SCIRE/INVENTARIOS_V311.lock.json`.
+
+
+## R258 · Recuperación persistente de ronda del preview Guatemala
+
+- `index-grupal.html`: el preview JR 9/10 escribe una copia principal y otra de respaldo en localStorage; al cargar, selecciona la ronda válida más reciente y permite restaurar rondas parciales después de cerrar y reabrir.
+- `openNewRoundDraft` elimina ambas copias únicamente al confirmar “Empezar nueva ronda”. Los manejadores existentes de `pagehide` y `beforeunload` continúan guardando el estado.
+- `service-worker.js` y `release.json` cambian a R258; se actualiza `CONTROL_PROYECTO_SCIRE/INVENTARIOS_V311.lock.json`.
