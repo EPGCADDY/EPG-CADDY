@@ -1,8 +1,8 @@
 {
-  "release": "20261202-R253",
-  "label": "R253",
+  "release": "20261202-R254",
+  "label": "R254",
   "published": "2026-12-02",
-  "version": "R253-JR910-SAFARI-PREVIEW",
-  "generatedAt": "2026-12-02T20:52:00Z",
+  "version": "R254-JR910-LINK-SCOPED-PERSISTENCE",
+  "generatedAt": "2026-12-02T21:13:00Z",
   "candidate": true
 }

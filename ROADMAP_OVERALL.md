@@ -2384,3 +2384,12 @@ Archivos de esta versión:
 
 
 R253 inventory seal correction: digest recomputed in Git path sort order; no application behavior changed. Updated files: ROADMAP_A_DETALLE.md, ROADMAP_OVERALL.md, CONTROL_PROYECTO_SCIRE/INVENTARIOS_V311.lock.json.
+
+
+## R254 · Persistencia aislada por enlace JR 9/10 · 2 diciembre 2026
+
+- R253 leía la ronda global guardada antes de aplicar el preset, así que una ronda previa en Safari podía impedir la precarga. R254 lee y escribe esta tarjeta bajo su propia clave `gscg-gt-preview-round-v1:<id>`; la tarjeta normal y otras rondas quedan aisladas.
+- `pwa-launch.html` conserva `jr910_preview` y `jr910_preview_id` al redirigir en el mismo origen. Al cerrar o reabrir esa misma tarjeta, restaura campo, jugador, categoría, marcas y scores desde el almacenamiento local del dispositivo.
+- `persist()` guarda la tarjeta previa con su ID, y `loadRound()` vuelve a leerla antes de mostrar el Registro. Si no hay tarjeta previa guardada, se presenta el preset. Al cerrar la aplicación, se conserva mediante los eventos de guardado existentes.
+- Regresión añadida a `test-v407-r24c-public-pwa-bootstrap.mjs` para identidad por enlace, carga aislada, guardado y continuidad PWA.
+- Archivos de esta versión: `index-grupal.html`, `pwa-launch.html`, `service-worker.js`, `release.json`, `test-v407-r24c-public-pwa-bootstrap.mjs`, ambos ROADMAPS e inventario. Producción permanece intacta.
