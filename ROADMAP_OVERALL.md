@@ -625,3 +625,5 @@ El **24 de agosto de 2026** se auditan todas las pantallas y rutas desde la base
 - Registro actualizado: `test-v262-provisional-optional-profile.mjs` valida cuatro espacios de alta general; Stableford conserva su flujo de seis.
 
 - Sello V311 actualizado al digest de esta versión para habilitar el Preview; los tres PDF inventariados conservan sus hashes registrados.
+
+- Sello V311 refrescado con orden de rutas Git; inventario de esta versión actualizado para el Preview V407-R8.
