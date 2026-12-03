@@ -1411,6 +1411,26 @@ const COURSE_DATA={
   alta_vista:{par:ALTA_VISTA_PAR,tees:ALTA_VISTA_TEES,siMen:ALTA_VISTA_SI,siWomen:ALTA_VISTA_SI,siByTee:{Azul:ALTA_VISTA_SI,Blanco:ALTA_VISTA_SI,Amarillo:ALTA_VISTA_SI,Rojo:ALTA_VISTA_SI}},
   la_reunion:{par:LA_REUNION_PAR,tees:LA_REUNION_TEES,siMen:LA_REUNION_SI,siWomen:LA_REUNION_SI,siByTee:{Negro:LA_REUNION_SI,Azul:LA_REUNION_SI,Blanco:LA_REUNION_SI,Rojo:LA_REUNION_SI}}
 };
+function ensureJuniorTeeMarks(courseData){
+  for(const course of Object.values(courseData)){
+    const tees=course.tees||{};
+    const realMarks=Object.entries(tees)
+      .filter(([key,tee])=>!/^JR\s/i.test(key)&&Array.isArray(tee?.yds)&&tee.yds.length===18)
+      .map(([key,tee])=>({key,tee,total:tee.yds.reduce((sum,value)=>sum+Number(value||0),0)}))
+      .sort((a,b)=>a.total-b.total);
+    if(!realMarks.length)continue;
+    const install=(label,source)=>{
+      if(tees[label])return;
+      const yds=[...source.tee.yds];
+      const front=yds.slice(0,9).reduce((sum,value)=>sum+Number(value||0),0);
+      const back=yds.slice(9).reduce((sum,value)=>sum+Number(value||0),0);
+      tees[label]={...source.tee,label,color:"#fff",fill:"#f3f3f3",text:"#000",yds,front,back,total:front+back,rating:null,slope:null};
+    };
+    install("JR 7/8",realMarks[0]);
+    install("JR 9/10",realMarks[Math.min(1,realMarks.length-1)]);
+  }
+}
+ensureJuniorTeeMarks(COURSE_DATA);
 let ACTIVE_COURSE_KEY="pulte",PAR=PULTE_PAR,SI_MEN=PULTE_SI_MEN,SI_WOMEN=PULTE_SI_WOMEN,TEES=PULTE_TEES;
 function activateCourse(key){
   const safe=COURSE_DATA[key]?key:"pulte",data=COURSE_DATA[safe];
