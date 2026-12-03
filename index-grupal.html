@@ -1420,11 +1420,11 @@ function ensureJuniorTeeMarks(courseData){
       .sort((a,b)=>a.total-b.total);
     if(!realMarks.length)continue;
     const install=(label,source)=>{
-      if(tees[label])return;
-      const yds=[...source.tee.yds];
+      const base=Array.isArray(tees[label]?.yds)&&tees[label].yds.length===18?tees[label]:source.tee;
+      const yds=[...base.yds];
       const front=yds.slice(0,9).reduce((sum,value)=>sum+Number(value||0),0);
       const back=yds.slice(9).reduce((sum,value)=>sum+Number(value||0),0);
-      tees[label]={...source.tee,label,color:"#fff",fill:"#f3f3f3",text:"#000",yds,front,back,total:front+back,rating:null,slope:null};
+      tees[label]={...base,label,color:"#fff",fill:"#f3f3f3",text:"#000",yds,front,back,total:front+back,rating:null,slope:null};
     };
     install("JR 7/8",realMarks[0]);
     install("JR 9/10",realMarks[Math.min(1,realMarks.length-1)]);
