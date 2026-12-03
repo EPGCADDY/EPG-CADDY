@@ -1,8 +1,8 @@
 {
-  "release": "20261108-R251",
-  "label": "R251",
-  "published": "2026-11-08",
-  "version": "R251-SCORE-ONE-PREFIX",
-  "generatedAt": "2026-11-05T23:31:20.628881+00:00",
-  "candidate": false
+  "release": "20261203-R259",
+  "label": "R259",
+  "published": "2026-12-03",
+  "version": "R259-GT-JUNIOR-SCORES",
+  "generatedAt": "2026-12-03T01:29:38.349931+00:00",
+  "candidate": true
 }

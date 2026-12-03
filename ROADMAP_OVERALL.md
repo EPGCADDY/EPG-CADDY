@@ -1,3 +1,11 @@
+## R259 · categorías JR y presentación SCORES · 3 diciembre 2026
+
+Cambio limitado a juniors; controles y datos adultos conservados. Marcas JR12/13 y JR15/18 manuales. JR9/10 San Isidro usa Plateado con nombre JR9/10. Fuente JR7/8 pendiente; no se inventan yardas. No se modificó ni publicó sobre la tarjeta compartida de Mateo.
+
+Archivos: `CONTROL_PROYECTO_SCIRE/INVENTARIOS_V311.lock.json`, `api/_lib/personal-event-access.js`, `api/live.js`, `api/personal-events.js`, `card-artifacts.js`, `docs/quality/GT_JUNIOR_R259.md`, `index-grupal.html`, `live-hub.html`, `live-hub.js`, `live-view.js`, `personal-events.js`, `release.json`, `scores-ui.js`, `scripts/build-manual-lab.mjs`, `service-worker.js`, `test-gt-junior-categories.mjs`.
+
+Evidencia y estado: `docs/quality/GT_JUNIOR_R259.md`. Producción intacta.
+
 Warning: truncated output (original token count: 161452)
 Total output lines: 4562
 

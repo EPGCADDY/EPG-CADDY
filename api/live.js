@@ -145,8 +145,8 @@ function safePlayer(value,index){
   return{
     id,
     name,
-    tournamentCategory:["championship","a","b","c","d","female","senior","super_senior"].includes(cleanText(value?.tournamentCategory,24))?cleanText(value.tournamentCategory,24):"",
-    handicap:boundedInteger(value?.handicap,0,54,0),
+    tournamentCategory:["jr_7_8","jr_9_10","jr_12_13","jr_15_18","championship","a","b","c","d","female","senior","super_senior"].includes(cleanText(value?.tournamentCategory,24))?cleanText(value.tournamentCategory,24):"",
+    handicap:['jr_7_8','jr_9_10','jr_12_13','jr_15_18'].includes(value?.tournamentCategory)?0:boundedInteger(value?.handicap,0,54,0),
     tee:cleanText(value?.tee,40)||"—",
     visualSlot:boundedInteger(value?.visualSlot,1,6,index+1),
     holes:[...byHole.values()].sort((left,right)=>left.hole-right.hole),

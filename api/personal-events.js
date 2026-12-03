@@ -13,7 +13,7 @@ import {refreshPrivateRoundLifecycle} from './_lib/private-round-lifecycle.js';
 import {inspectTournamentEntryCode,organizerEntryCode,accessError,viewPersonalEventCode,joinPersonalTournamentCode,eventKind,eventScope,ensurePersonalAccess,personalMember,organizer,assignedPlayers,validateAssignedConfiguration,issuePersonalInvite,consumePersonalInvite,auditPersonal,limitPersonalAccess} from './_lib/personal-event-access.js';
 
 const modes=['general','match_play','four_ball','stableford','universales'];
-const categories=['championship','a','b','c','d','female','senior','super_senior'];
+const categories=['jr_7_8','jr_9_10','jr_12_13','jr_15_18','championship','a','b','c','d','female','senior','super_senior'];
 export async function resolveEventIdentity(req,res,sql,action,resolver=requireAccountSession){
   const cookie=String(req.headers?.cookie||'');
   if(/(?:^|;\s*)gsc_code_session=/.test(cookie)){
