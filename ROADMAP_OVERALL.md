@@ -2371,3 +2371,10 @@ Archivos de esta versión:
 - `ROADMAP_A_DETALLE.md`: implementación, regresión o trazabilidad de esta corrección.
 - `GOLF_SCORE_CARD_GT_PENDING_MATRIX.md`: implementación, regresión o trazabilidad de esta corrección.
 - `CONTROL_PROYECTO_SCIRE/01_DIRECTRICES_PEDIDOS_Y_ORDENES_PENDIENTES/REGISTRO_REINCIDENCIAS_CALIDAD.md`: implementación, regresión o trazabilidad de esta corrección.
+
+
+## Candidato R260 · marcas JR 7/8 y JR 9/10
+
+- `index-grupal.html` registra ambas marcas con sus nombres exactos en todos los campos cargados y las hace seleccionables al iniciar una ronda; la selección carga una matriz de 18 hoyos existente del campo. Se conserva presentación uniforme, sin colores por edad, hándicap 0 y la tarjeta compartida existente de Mateo no se modifica.
+- La app no contiene una matriz juvenil oficial por hoyo para cada campo. En campos sin datos juveniles, JR 7/8 usa la marca disponible más corta y JR 9/10 la segunda más corta; por tanto, estos valores son datos reales del campo asignados como fallback, no una certificación de distancias oficiales juveniles. El Preview debe revisarse físicamente antes de entregar.
+- Sin cambio en Producción. Revisión funcional limitada a selección de marcas y lectura de yardajes de 18 hoyos en Preview.
