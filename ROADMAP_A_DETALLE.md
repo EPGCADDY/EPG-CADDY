@@ -2332,3 +2332,5 @@ Archivos de esta versión:
 - Archivos R264: index-grupal.html, live-view.js, event-administration-ui.js, card-artifacts.js, pruebas R244/R246/audio/artefactos, release.json, service-worker.js, ambos ROADMAPS, matriz pendiente, registro RC e inventario.
 
 - Despliegue Preview: corregido el marcador APP R264 para alinear con release.json; comprobación final de Vercel en curso.
+
+- Control de inventario actualizado para el nuevo árbol R264 antes del siguiente build de Preview.
