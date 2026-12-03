@@ -1,3 +1,9 @@
+## R261 · celda de jugador en tarjeta junior sin YDS · 3 diciembre 2026
+
+Corrección del Preview R260: al ocultar YDS para JR 7/8 y JR 9/10, el nombre del jugador se conserva en la primera fila visible, las columnas quedan alineadas y el +/- sigue centrado. La fila YDS permanece oculta solo en esas dos categorías.
+
+Archivos: `index-grupal.html`, `ROADMAP_OVERALL.md`, `ROADMAP_A_DETALLE.md`, `CONTROL_PROYECTO_SCIRE/INVENTARIOS_V311.lock.json`.
+
 ## R260 · filas de tarjeta JR 7/8 y JR 9/10 · 3 diciembre 2026
 
 En la tarjeta grupal de Golf Score Card GT se oculta la fila YDS únicamente para JR 7/8 y JR 9/10 y se centra su fila +/- PAR. Las marcas y sus yardajes siguen almacenados; las demás categorías conservan su presentación. Producción y la tarjeta compartida de Mateo permanecen intactas.
