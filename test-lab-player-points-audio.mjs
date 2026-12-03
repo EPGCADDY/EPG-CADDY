@@ -30,14 +30,14 @@ const code=html.slice(helperStart,helperEnd)+'\n'+html.slice(start,end);
 const FRONT=[1,2,3,4,5,6,7,8,9],BACK=[10,11,12,13,14,15,16,17,18],ALL=[...FRONT,...BACK];
 const HOLE_SPEECH_NAMES={1:'uno',2:'dos',3:'tres',4:'cuatro',5:'cinco',6:'seis',7:'siete',8:'ocho',9:'nueve',10:'diez',11:'once',12:'doce',13:'trece',14:'catorce',15:'quince',16:'dieciséis',17:'diecisiete',18:'dieciocho'};
 
-function roundFrom(startHole,endHole,handicap=0){
+function roundFrom(startHole,endHole,handicap=0,category=null){
   const order=startHole===1?[...FRONT,...BACK]:[...BACK,...FRONT],holes={};let tick=1;
   for(const h of order){holes[h]={gross:4,net:4,par:4,updatedAt:new Date(tick++*1000).toISOString()};if(h===endHole)break;}
-  return {configured:true,mode:'general',players:[{id:'p1',name:'JAIME',handicap,holes},{id:'p2',name:'RODRIGO',handicap:0,holes:structuredClone(holes)},{id:'p3',name:'FRANCISCO',handicap:0,holes:structuredClone(holes)},{id:'p4',name:'RICARDO',handicap:0,holes:structuredClone(holes)}]};
+  return {configured:true,mode:'general',players:[{id:'p1',name:'JAIME',handicap,tournamentCategory:category,holes},{id:'p2',name:'RODRIGO',handicap:0,holes:structuredClone(holes)},{id:'p3',name:'FRANCISCO',handicap:0,holes:structuredClone(holes)},{id:'p4',name:'RICARDO',handicap:0,holes:structuredClone(holes)}]};
 }
-function run(mode,startHole,endHole,handicap=0){
-  const round=roundFrom(startHole,endHole,handicap);round.mode=mode;
-  const ctx={round,FRONT,BACK,ALL,HOLE_SPEECH_NAMES,isOmittedScore:()=>false,
+function run(mode,startHole,endHole,handicap=0,category=null){
+  const round=roundFrom(startHole,endHole,handicap,category);round.mode=mode;
+  const ctx={round,FRONT,BACK,ALL,HOLE_SPEECH_NAMES,isOmittedScore:()=>false,isJuniorPlayer:player=>['jr_7_8','jr_9_10','jr_12_13','jr_15_18'].includes(player?.tournamentCategory),
     isUniversalesRound:()=>mode==='universales',isStablefordRound:()=>mode==='stableford',isFourBallRound:()=>mode==='four_ball',
     universalesSegment:holes=>({pointsById:{p1:holes.length*3}}),
     stablefordTotals:(player,holes)=>({points:holes.length*2,count:holes.length}),
@@ -51,8 +51,15 @@ function run(mode,startHole,endHole,handicap=0){
 for(const handicap of [0,8,-3]){
   const speech=run('general',1,5,handicap);
   assert.match(speech,/Gross 20/, 'la categoría general debe anunciar gross');
-  if(handicap===0){assert.doesNotMatch(speech,/Neto|resultado acumulado/i,'scratch debe anunciar solo Gross');}
-  else{assert.match(speech,/Neto /,'todo hándicap distinto de cero, también negativo, debe anunciar Neto');assert.match(speech,/resultado acumulado /i,'todo hándicap debe anunciar acumulado');}
+  if(handicap===0){assert.doesNotMatch(speech,/Neto|más\/menos al par/i,'scratch debe anunciar solo Gross');}
+  else{assert.match(speech,/Neto /,'todo hándicap distinto de cero, también negativo, debe anunciar Neto');assert.match(speech,/más\/menos al par /i,'todo hándicap debe anunciar más/menos al par');}
+}
+
+for(const category of ['jr_7_8','jr_9_10','jr_12_13','jr_15_18']){
+  const speech=run('general',1,5,0,category);
+  assert.match(speech,/Scores 20/,'las cuatro categorías JR deben anunciar SCORES');
+  assert.match(speech,/más\/menos al par /i,'JR debe conservar el resultado acumulado al par');
+  assert.doesNotMatch(speech,/Gross|Neto|HCP|handicap/i,'JR no debe anunciar Gross, Neto ni handicap');
 }
 
 for(const mode of ['universales','stableford']){
@@ -69,4 +76,4 @@ for(const mode of ['universales','stableford']){
   assert.doesNotMatch(speech,/Gros|Neto/i,mode+' desde hoyo 10 NO debe anunciar scores');
 }
 
-console.log('PASS audio: scratch anuncia únicamente Gross; hándicap positivo y negativo anuncian Gross, Neto y resultado acumulado; UNIVERSALES/STABLEFORD conservan PUNTOS');
+console.log('PASS audio: scratch sólo Gross; hándicaps +/− Gross y Neto con más/menos al par; JR 7/8, 9/10, 12/13 y 15/18 sólo Scores con resultado al par; UNIVERSALES/STABLEFORD conservan PUNTOS');

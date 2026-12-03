@@ -51,14 +51,14 @@ vm.runInNewContext(fs.readFileSync('live-view.js','utf8'),context);
 await new Promise(resolve=>setImmediate(resolve));
 
 assert.equal(bindRowsPayload.length,2,'Live shared card must bind one audio row per player');
-assert.match(bindRowsPayload[0].audioText,/CHINITO\. Hasta el hoyo 2, Gross 8, Neto 7, resultado acumulado 1 bajo par\./,'Negative handicap must include Gross, Neto and accumulated result');
+assert.match(bindRowsPayload[0].audioText,/CHINITO\. Hasta el hoyo 2, Gross 8, Neto 7, más\/menos al par 1 bajo par\./,'Negative handicap must include Gross, Neto and accumulated result');
 assert.equal(bindRowsPayload[1].audioText,'SCRATCH. Hasta el hoyo 2, Gross 8.','Zero handicap must dictate Gross only');
 
 playerTitle.onclick({preventDefault(){},target:playerTitle});
-assert.deepEqual(spoken,['CHINITO. Hasta el hoyo 2, Gross 8, Neto 7, resultado acumulado 1 bajo par.'],'Single click on player name must start the individual accumulated audio');
+assert.deepEqual(spoken,['CHINITO. Hasta el hoyo 2, Gross 8, Neto 7, más/menos al par 1 bajo par.'],'Single click on player name must start the individual accumulated audio');
 assert.equal(cancelCount,1,'Starting a player audio must cancel any previous device speech first');
 playerTitle.onclick({preventDefault(){},target:playerTitle});
 assert.equal(spoken.length,1,'Second click on the same player must stop instead of restarting duplicate audio');
 assert.equal(cancelCount,2,'Second click must cancel the active player audio');
 
-console.log('PASS R246/R263: Live habla según handicap: cero sólo Gross; hándicap negativo Gross, Neto y acumulado; control de clic conservado.');
+console.log('PASS R246/R263: Live habla según handicap: cero sólo Gross; hándicap negativo Gross, Neto y más/menos al par; control de clic conservado.');

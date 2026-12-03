@@ -845,3 +845,8 @@ Archivos de esta versión:
 - `ROADMAP_A_DETALLE.md`: implementación, regresión o trazabilidad de esta corrección.
 - `GOLF_SCORE_CARD_GT_PENDING_MATRIX.md`: implementación, regresión o trazabilidad de esta corrección.
 - `CONTROL_PROYECTO_SCIRE/01_DIRECTRICES_PEDIDOS_Y_ORDENES_PENDIENTES/REGISTRO_REINCIDENCIAS_CALIDAD.md`: implementación, regresión o trazabilidad de esta corrección.
+
+
+## R264 · acumulado visible en Live y tarjeta compartida
+
+Alcance: audio de tarjeta local y Live; subtotales de IN (1–9), OUT (10–18) y total (1–18) en resumen de grupo Live, tarjeta compartida y vista del organizador 48H. El +/- en cada hoyo del Live se presenta acumulado. Hándicap 0: audio sólo Gross. Hándicap positivo/negativo: Gross, Neto y más/menos al par. JR 7/8, 9/10, 12/13, 15/18: Scores y +/-; ocultar referencias HCP, Gross y Neto en Live. Verificaciones automatizadas dirigidas PASS; Preview READY y navegador pendientes. Producción intacta.

@@ -1998,3 +1998,11 @@ Archivos de esta versión:
 - `ROADMAP_A_DETALLE.md`: implementación, regresión o trazabilidad de esta corrección.
 - `GOLF_SCORE_CARD_GT_PENDING_MATRIX.md`: implementación, regresión o trazabilidad de esta corrección.
 - `CONTROL_PROYECTO_SCIRE/01_DIRECTRICES_PEDIDOS_Y_ORDENES_PENDIENTES/REGISTRO_REINCIDENCIAS_CALIDAD.md`: implementación, regresión o trazabilidad de esta corrección.
+
+
+## RC-148 · Live no acumulaba +/- y no separaba subtotales · 3 DICIEMBRE 2026
+
+- Síntoma: tarjetas Live compartidas mostraban +/- por hoyo y sólo un total del grupo; faltaban columnas de primera vuelta, segunda vuelta y gran total. Audio de hándicap decía “resultado acumulado” en vez de “más/menos al par”. Las tarjetas JR Live podían exponer Gross/Neto.
+- Causa raíz: las vistas del jugador, el resumen del grupo, la tarjeta global descargable y el organizador 48H tenían cálculos y etiquetas independientes.
+- Control permanente: R244 valida acumulación por hoyo y subtotales de tres segmentos, incluidos scratch, hándicap y JR; R246/R263 verifica scratch y hándicap negativo en audio Live; banco de audio verifica hándicap positivo/negativo y las cuatro categorías JR; test-card-artifacts comprueba los subtotales del artefacto compartido.
+- Estado: controles dirigidos PASS local. Candidate R264 en despliegue Preview; revisión automatizada de interfaz pendiente. Producción intacta.

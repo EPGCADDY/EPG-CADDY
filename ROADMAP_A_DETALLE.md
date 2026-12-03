@@ -2321,3 +2321,12 @@ Archivos de esta versión:
 - Sin cambio en Producción. Revisión funcional limitada a selección de marcas y lectura de yardajes de 18 hoyos en Preview.
 
 - Ajuste de consistencia R260: ambas marcas JR conservan el vector de 18 hoyos disponible, recalculan IN/OUT/TOTAL desde esos 18 valores, usan presentación uniforme y no muestran rating/slope adultos heredados. Preview pendiente de comprobación final.
+
+
+## Candidato R264 · resultados acumulados en Live y audio por categoría
+
+- La Score Card principal y las tarjetas compartidas anuncian hándicap como Gross, Neto y más/menos al par; scratch conserva sólo Gross; JR 7/8, JR 9/10, JR 12/13 y JR 15/18 anuncian Scores sin HCP/Gross/Neto.
+- Live calcula +/- acumulado de hoyo a hoyo para el 100% de categorías. Su resumen separa primera vuelta (1–9), segunda vuelta (10–18) y total (1–18), con cifras Gross/Neto/+/- para hándicap y Scores/+/- para JR; scratch omite Neto.
+- La tarjeta global compartida incluye las mismas tres columnas de subtotal. El organizador 48H replica el comportamiento.
+- Pruebas dirigidas locales: audio por categoría/hándicap, Live compartido con scratch/hándicap/JR y artefactos de ronda PASS. Producción intacta; Preview en curso.
+- Archivos R264: index-grupal.html, live-view.js, event-administration-ui.js, card-artifacts.js, pruebas R244/R246/audio/artefactos, release.json, service-worker.js, ambos ROADMAPS, matriz pendiente, registro RC e inventario.

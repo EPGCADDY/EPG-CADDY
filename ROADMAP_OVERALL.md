@@ -2411,3 +2411,8 @@ Archivos de esta versión:
 - Sin cambio en Producción. Revisión funcional limitada a selección de marcas y lectura de yardajes de 18 hoyos en Preview.
 
 - Ajuste de consistencia R260: ambas marcas JR conservan el vector de 18 hoyos disponible, recalculan IN/OUT/TOTAL desde esos 18 valores, usan presentación uniforme y no muestran rating/slope adultos heredados. Preview pendiente de comprobación final.
+
+
+## R264 · acumulados de Live y audio ajustado por jugador
+
+Live compartido y organizador presentan primera vuelta 1–9, segunda vuelta 10–18 y gran total 1–18. Las filas +/- ahora acumulan el resultado desde el inicio de la ronda. Audio: scratch sólo Gross; hándicap positivo o negativo Gross, Neto y más/menos al par; categorías JR sólo Scores y +/- sin HCP/Gross/Neto. La tarjeta global compartida incluye los mismos tres subtotales. Pruebas dirigidas PASS; Preview pendiente de despliegue y revisión automatizada en navegador. Producción sin cambios.
