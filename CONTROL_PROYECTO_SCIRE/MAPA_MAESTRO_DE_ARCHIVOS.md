@@ -1,3 +1,12 @@
+## R263 · Audio según hándicap y centrado de tarjeta
+
+| Archivo | Función | Control |
+|---|---|---|
+| `index-grupal.html` | Rótulo `+/-` y campos centrados; voz para cero, hándicap positivo/negativo y acumulado. | `test-lab-player-points-audio.mjs` |
+| `live-view.js`, `scores-ui.js`, `live.html` | Resumen Live ajustado por hándicap y etiquetas/celdas centradas. | `test-r246-live-48h-player-audio-summary.mjs` |
+| `release.json`, `service-worker.js` | Identidad y caché de candidato R263. | Matriz de release |
+| `ROADMAP_OVERALL.md`, `ROADMAP_A_DETALLE.md`, `REGISTRO_REINCIDENCIAS_CALIDAD.md`, `INVENTARIOS_V311.lock.json` | Registro y sello del candidato. | Gates documental, roadmap e inventario |
+
 ## R242 · Filtro de invitados 48H activos
 
 | Archivo | Función | Control |

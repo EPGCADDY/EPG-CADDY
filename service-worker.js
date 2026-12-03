@@ -2,9 +2,9 @@
 
 const CACHE_NAME="gscg-mobile-v363-recorded-mobile-behavior-v364-explicit-new-round-entry-v365-active-round-recovery-v366-principal-entry-recovery-v367-universal-voice-in-place-v368-canonical-home-entry-v371-r196-whatsapp-card-caption-v374-r200-stableford-gross-points-r199-tournament-join-v408-r236-menu-tap-restore-r242-guest48h-live-only";
 // Preserves the approved v407-r18-live-points-header behavior in this successor cache.
-const ACTIVE_CACHE_NAME=`${CACHE_NAME}-active-r259-gt-juniors`;
-const APPROVED_CACHE_NAME=`${CACHE_NAME}-approved-r259-gt-juniors`;
-const RELEASE_FALLBACK="20261203-R259";
+const ACTIVE_CACHE_NAME=`${CACHE_NAME}-active-r263-handicap-audio`;
+const APPROVED_CACHE_NAME=`${CACHE_NAME}-approved-r263-handicap-audio`;
+const RELEASE_FALLBACK="20261203-R263";
 let RELEASE=RELEASE_FALLBACK;
 const UPDATE_DIAGNOSTICS={stage:"boot",resources:{}};
 async function fetchPublishedRelease(){

@@ -1,3 +1,16 @@
+## R263 · audio según hándicap y tarjeta centrada · 3 diciembre 2026
+
+El audio de resultados se decide por el hándicap real del jugador en todas las categorías y campos: con hándicap 0 dice únicamente Gross; con hándicap positivo o negativo dice Gross, Neto y resultado acumulado. La misma regla aplica a resumen de jugador, cierre de vuelta/ronda, consulta por hoyo, confirmación de score, mejor/peor hoyo y tarjeta Live.
+
+En las tarjetas se conserva el cálculo acumulado, pero el rótulo queda como `+/-`. Las etiquetas de filas SCORES, YDS, HDCP, GROSS, NETO y +/- quedan centradas.
+
+Regresión: `test-lab-player-points-audio.mjs` cubre 0, +8 y −3; `test-r246-live-48h-player-audio-summary.mjs` cubre jugador con hándicap negativo y scratch en Live.
+
+Archivos: `index-grupal.html`, `live-view.js`, `scores-ui.js`, `live.html`, `test-lab-player-points-audio.mjs`, `test-r246-live-48h-player-audio-summary.mjs`, `release.json`, `service-worker.js`, `ROADMAP_OVERALL.md`, `ROADMAP_A_DETALLE.md`, `CONTROL_PROYECTO_SCIRE/MAPA_MAESTRO_DE_ARCHIVOS.md`, `CONTROL_PROYECTO_SCIRE/01_DIRECTRICES_PEDIDOS_Y_ORDENES_PENDIENTES/REGISTRO_REINCIDENCIAS_CALIDAD.md`, `CONTROL_PROYECTO_SCIRE/INVENTARIOS_V311.lock.json`.
+
+Producción permanece intacta.
+
+
 ## R262 · resultado acumulado para todas las categorías · 3 diciembre 2026
 
 La fila +/- ACUM. de la tarjeta de juego y las vistas Live muestra el resultado acumulado contra par hasta cada hoyo (neto menos par cuando hay hándicap). La fila SCORES conserva el score de cada hoyo. La tarjeta de detalle de scores incluye también +/- acumulado. Se aplica de forma general a todos los campos y categorías. Se conserva YDS oculta únicamente para JR 7/8 y JR 9/10.

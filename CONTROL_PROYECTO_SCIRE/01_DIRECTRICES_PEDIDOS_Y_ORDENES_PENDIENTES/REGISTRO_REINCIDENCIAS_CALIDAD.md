@@ -1,3 +1,12 @@
+## RC-147 · Audio de resultados no distinguía scratch de hándicap negativo · 3 DICIEMBRE 2026
+
+- Síntoma reportado: audios de score podían anunciar Neto a jugadores con hándicap 0 y no aplicaban el formato completo solicitado de forma uniforme; el propietario señaló que también había que cubrir hándicaps negativos. La tarjeta mostraba el rótulo redundante `+/- ACUM.` y etiquetas de fila desplazadas a la izquierda.
+- Causa raíz: las salidas de audio combinaban reglas por categoría con textos fijos, mientras Live usaba otra plantilla; las regresiones no cubrían hándicap 0, positivo y negativo en el mismo contrato.
+- Punto de escape: las pruebas de audio previas protegían funciones de voz distintas, pero no la selección del formato de resultado según el hándicap del jugador en tarjeta y Live.
+- Control permanente: `test-lab-player-points-audio.mjs` exige para 0 solo Gross y para +8/−3 Gross, Neto y resultado acumulado; `test-r246-live-48h-player-audio-summary.mjs` cubre Live scratch y hándicap negativo. Los rótulos `+/-` y las etiquetas centradas se verifican en el render.
+- Estado: corregido en R263; candidato Preview. Producción intacta.
+
+
 ## RC-146 · Organizador mostraba invitaciones 48H vacías e históricas · 9 OCTUBRE 2026
 
 - Síntoma físico: Producción mostró muchas tarjetas `ACCESO COMPARTIDO 48H` sin tarjeta Live, mientras el propietario esperaba ver sólo la ronda activa cuyo primer jugador era `CHINITO`; LAB no reflejaba esa tarjeta activa.
