@@ -2330,3 +2330,5 @@ Archivos de esta versión:
 - La tarjeta global compartida incluye las mismas tres columnas de subtotal. El organizador 48H replica el comportamiento.
 - Pruebas dirigidas locales: audio por categoría/hándicap, Live compartido con scratch/hándicap/JR y artefactos de ronda PASS. Producción intacta; Preview en curso.
 - Archivos R264: index-grupal.html, live-view.js, event-administration-ui.js, card-artifacts.js, pruebas R244/R246/audio/artefactos, release.json, service-worker.js, ambos ROADMAPS, matriz pendiente, registro RC e inventario.
+
+- Despliegue Preview: corregido el marcador APP R264 para alinear con release.json; comprobación final de Vercel en curso.

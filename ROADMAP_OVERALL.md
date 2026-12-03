@@ -2416,3 +2416,5 @@ Archivos de esta versión:
 ## R264 · acumulados de Live y audio ajustado por jugador
 
 Live compartido y organizador presentan primera vuelta 1–9, segunda vuelta 10–18 y gran total 1–18. Las filas +/- ahora acumulan el resultado desde el inicio de la ronda. Audio: scratch sólo Gross; hándicap positivo o negativo Gross, Neto y más/menos al par; categorías JR sólo Scores y +/- sin HCP/Gross/Neto. La tarjeta global compartida incluye los mismos tres subtotales. Pruebas dirigidas PASS; Preview pendiente de despliegue y revisión automatizada en navegador. Producción sin cambios.
+
+Ajuste de publicación R264: marcador de APP alineado con release.json antes de reintentar el Preview. Producción intacta.
