@@ -1,23 +1,23 @@
 {
   "version": "R264-LAB-RELEASE",
-  "generatedAt": "2026-12-03T19:09:20.401Z",
+  "generatedAt": "2026-12-03T19:16:24Z",
   "sourceFileCount": 966,
-  "sourceDigest": "c90f35de07f204efc45cf6d06facff81f06ca6cb000b8f61575f2c172e8dde7f",
+  "sourceDigest": "02df4d30ddc2b55e9c143269ff3abc9baa69a98cc840e7a3ce98507e93342b77",
   "outputs": [
     {
       "name": "Inventario_Golf_Score_Card_GT_OVERALL_V311.pdf",
-      "size": 301818,
-      "sha256": "81a13a4018d8e7821c1aa91543c064852fa81555d3c5e1669d9ad49a82e33e9b"
+      "size": 306125,
+      "sha256": "bdf14f2e25610d16050de9bfc0e1689f1a822b104afac98be40f21d218649fca"
     },
     {
       "name": "Inventario_Golf_Score_Card_GT_A_DETALLE_V311.pdf",
-      "size": 306416,
-      "sha256": "1aa20bfe811aa2cdb53e6a1aed5f501a059898933b9fdafdfd5cb7dc4278b8ac"
+      "size": 311240,
+      "sha256": "daeab732933f8fd6b9feeeb6b79c56dc3a37f299ec46629a8ccd4fff2f188942"
     },
     {
       "name": "Inventario_Golf_Score_Card_GT_POR_IMAGENES_Y_RUBROS_V311.pdf",
-      "size": 19259163,
-      "sha256": "f13830026a34c13c0d1785325a89e38d6b43635134f5fff63a8efefd0e61f54e"
+      "size": 19259158,
+      "sha256": "c00659c9fe3fefe68a494d234fe38041a529e8a58d0d9210a369585b0df46735"
     }
   ]
 }

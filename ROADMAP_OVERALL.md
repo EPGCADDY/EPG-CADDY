@@ -2424,3 +2424,5 @@ Control de inventario R264: sello de fuentes actualizado antes del nuevo build d
 Control de inventario R264: sello de fuentes actualizado antes del nuevo build de Preview. Producción sin cambios.
 
 Corrección confirmada en Live compartido: scratch omite Neto; audio JR pronuncia Scores y más/menos al par. Revisión dirigida lista para nuevo Preview.
+
+Live R264: +/- acumulado visible sólo para hoyos jugados. Producción sin cambios.

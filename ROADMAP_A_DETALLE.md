@@ -2338,3 +2338,5 @@ Archivos de esta versión:
 - Control de inventario R264 actualizado para el nuevo árbol antes del siguiente build de Preview.
 
 - Revisión visible de Live R264: se corrigió la tarjeta scratch para omitir Neto y el audio JR para leer Scores y más/menos al par. Pruebas dirigidas de Live actualizadas.
+
+- Live R264: +/- acumulado sólo se muestra en hoyos con score; pruebas dirigidas actualizadas.

@@ -24,6 +24,13 @@ assert.match(rendered,/RESULTADOS DEL GRUPO/,'Live shared card must include the 
 assert.doesNotMatch(rendered,/RESULTADOS ACUMULADOS/,'Live shared card must keep accumulated results only in the group footer');
 assert.match(rendered,/<th>NOMBRE<\/th><th>HOYO<\/th><th>1–9<\/th><th>10–18<\/th><th>1–18<\/th>/,'Group summary must show first nine, second nine and full round columns');
 assert.match(rendered,/filled under">-2<\/td>/,'second-nine score must extend cumulative +/- from the first nine');
+const chinitoCard=rendered.split('<section class="player-live">').map(section=>section.split('</section>')[0]).find(section=>section.includes('<strong>Chinito</strong>'));
+const cumulativeRow=chinitoCard.match(/<tr><td>\+ \/ −<\/td>(.*?)<\/tr>/)?.[1]||'';
+const cumulativeCells=[...cumulativeRow.matchAll(/<td(?: class="([^"]*)")?>(.*?)<\/td>/g)].map(match=>({className:match[1]||'',text:match[2]}));
+assert.equal(cumulativeCells[1].text,'-1','second played hole must show cumulative +/-');
+assert.equal(cumulativeCells[2].text,'','unplayed hole 3 must not repeat the previous cumulative result');
+assert.equal(cumulativeCells[8].text,'','unplayed hole 9 must stay blank');
+assert.equal(cumulativeCells[9].text,'-2','first played second-nine hole must include first-nine result');
 assert.match(rendered,/filled under">-3<\/td>/,'cumulative +/- must continue through the full round');
 assert.match(rendered,/CHINITO[\s\S]*<td>11<\/td>[\s\S]*GROSS 8[\s\S]*NETO 7[\s\S]*\+\/- -1[\s\S]*GROSS 9[\s\S]*NETO 7[\s\S]*\+\/- -2[\s\S]*GROSS 17[\s\S]*NETO 14[\s\S]*\+\/- -3/,'Handicap player must show correct first nine, second nine and full-round totals');
 assert.match(rendered,/ROBERTO[\s\S]*GROSS 11[\s\S]*\+\/- \+1[\s\S]*GROSS 10[\s\S]*\+\/- E[\s\S]*GROSS 21[\s\S]*\+\/- \+1/,'Scratch player must show gross and +/- totals without Neto');
