@@ -2422,3 +2422,5 @@ Ajuste de publicación R264: marcador de APP alineado con release.json antes de 
 Control de inventario R264: sello de fuentes actualizado antes del nuevo build de Preview. Producción sin cambios.
 
 Control de inventario R264: sello de fuentes actualizado antes del nuevo build de Preview. Producción sin cambios.
+
+Corrección confirmada en Live compartido: scratch omite Neto; audio JR pronuncia Scores y más/menos al par. Revisión dirigida lista para nuevo Preview.

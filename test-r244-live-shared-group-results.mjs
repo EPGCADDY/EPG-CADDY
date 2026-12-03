@@ -27,6 +27,10 @@ assert.match(rendered,/filled under">-2<\/td>/,'second-nine score must extend cu
 assert.match(rendered,/filled under">-3<\/td>/,'cumulative +/- must continue through the full round');
 assert.match(rendered,/CHINITO[\s\S]*<td>11<\/td>[\s\S]*GROSS 8[\s\S]*NETO 7[\s\S]*\+\/- -1[\s\S]*GROSS 9[\s\S]*NETO 7[\s\S]*\+\/- -2[\s\S]*GROSS 17[\s\S]*NETO 14[\s\S]*\+\/- -3/,'Handicap player must show correct first nine, second nine and full-round totals');
 assert.match(rendered,/ROBERTO[\s\S]*GROSS 11[\s\S]*\+\/- \+1[\s\S]*GROSS 10[\s\S]*\+\/- E[\s\S]*GROSS 21[\s\S]*\+\/- \+1/,'Scratch player must show gross and +/- totals without Neto');
+const scratchCard=rendered.split('<section class="player-live">').map(section=>section.split('</section>')[0]).find(section=>section.includes('<strong>Roberto</strong>'));
+assert.ok(scratchCard,'Scratch player card must appear in Live');
+assert.doesNotMatch(scratchCard,/<td>NETO<\/td>|<small>NETO<\/small>/,'Scratch Live card must omit the Neto row and Neto total');
+assert.match(scratchCard,/<td>GROSS<\/td>[\s\S]*<small>GROSS<\/small>/,'Scratch Live card must retain Gross row and total');
 const juniorCard=rendered.split('<section class="player-live">').map(section=>section.split('</section>')[0]).find(section=>section.includes('<strong>Pablo</strong>'));
 assert.ok(juniorCard,'JR player must appear in Live card');
 assert.match(juniorCard,/JR 7\/8[\s\S]*<td>SCORES<\/td>/,'JR Live card must identify category and use SCORES');

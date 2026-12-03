@@ -25,7 +25,7 @@ const get=id=>{
   return nodes.get(id);
 };
 const token='c'.repeat(44);
-const stream={id:'stream-48h',groupLabel:'GRUPO 48H',snapshot:{mode:'general',status:'active',course:'EL PULTÉ',playedAt:'2026-10-09T11:00:00-06:00',courseHoles:[{hole:1,par:4},{hole:2,par:4}],players:[{id:'p1',name:'Chinito',handicap:-3,holes:[{hole:1,gross:4,net:4,relativeToPar:0},{hole:2,gross:4,net:3,relativeToPar:-1}],totals:{gross:8,net:7,relativeToPar:-1}},{id:'p2',name:'Scratch',handicap:0,holes:[{hole:1,gross:4,net:4,relativeToPar:0},{hole:2,gross:4,net:4,relativeToPar:0}],totals:{gross:8,net:8,relativeToPar:0}}]}};
+const stream={id:'stream-48h',groupLabel:'GRUPO 48H',snapshot:{mode:'general',status:'active',course:'EL PULTÉ',playedAt:'2026-10-09T11:00:00-06:00',courseHoles:[{hole:1,par:4},{hole:2,par:4}],players:[{id:'p1',name:'Chinito',handicap:-3,holes:[{hole:1,gross:4,net:4,relativeToPar:0},{hole:2,gross:4,net:3,relativeToPar:-1}],totals:{gross:8,net:7,relativeToPar:-1}},{id:'p2',name:'Scratch',handicap:0,holes:[{hole:1,gross:4,net:4,relativeToPar:0},{hole:2,gross:4,net:4,relativeToPar:0}],totals:{gross:8,net:8,relativeToPar:0}},{id:'p3',name:'Junior',handicap:0,tournamentCategory:'jr_7_8',tee:'JR 7/8',holes:[{hole:1,gross:5,net:5,par:4,relativeToPar:1},{hole:2,gross:4,net:4,par:4,relativeToPar:0}],totals:{gross:9,net:9,relativeToPar:1}}]}};
 
 let bindRowsPayload=null;
 const spoken=[];
@@ -50,9 +50,10 @@ context.GSCScoresUI={
 vm.runInNewContext(fs.readFileSync('live-view.js','utf8'),context);
 await new Promise(resolve=>setImmediate(resolve));
 
-assert.equal(bindRowsPayload.length,2,'Live shared card must bind one audio row per player');
+assert.equal(bindRowsPayload.length,3,'Live shared card must bind one audio row per player');
 assert.match(bindRowsPayload[0].audioText,/CHINITO\. Hasta el hoyo 2, Gross 8, Neto 7, más\/menos al par 1 bajo par\./,'Negative handicap must include Gross, Neto and accumulated result');
 assert.equal(bindRowsPayload[1].audioText,'SCRATCH. Hasta el hoyo 2, Gross 8.','Zero handicap must dictate Gross only');
+assert.equal(bindRowsPayload[2].audioText,'JUNIOR. Hasta el hoyo 2, Scores 9, más/menos al par 1 sobre par.','JR Live audio must say Scores and accumulated plus/minus only');
 
 playerTitle.onclick({preventDefault(){},target:playerTitle});
 assert.deepEqual(spoken,['CHINITO. Hasta el hoyo 2, Gross 8, Neto 7, más/menos al par 1 bajo par.'],'Single click on player name must start the individual accumulated audio');
@@ -61,4 +62,4 @@ playerTitle.onclick({preventDefault(){},target:playerTitle});
 assert.equal(spoken.length,1,'Second click on the same player must stop instead of restarting duplicate audio');
 assert.equal(cancelCount,2,'Second click must cancel the active player audio');
 
-console.log('PASS R246/R263: Live habla según handicap: cero sólo Gross; hándicap negativo Gross, Neto y más/menos al par; control de clic conservado.');
+console.log('PASS R246/R264: Live audio de scratch, handicap negativo y JR; control de clic conservado.');
