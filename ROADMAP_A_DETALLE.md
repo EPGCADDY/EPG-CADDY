@@ -1,6 +1,6 @@
 ## R262 · resultado acumulado para todas las categorías · 3 diciembre 2026
 
-La fila +/- de la tarjeta de juego y las vistas Live muestran el resultado acumulado contra par hasta cada hoyo (neto menos par cuando hay hándicap). La fila SCORES conserva el score de cada hoyo. La tarjeta de detalle de scores incluye también +/- acumulado. Se aplica de forma general a todos los campos y categorías. Se conserva YDS oculta únicamente para JR 7/8 y JR 9/10.
+La fila +/- ACUM. de la tarjeta de juego y las vistas Live muestra el resultado acumulado contra par hasta cada hoyo (neto menos par cuando hay hándicap). La fila SCORES conserva el score de cada hoyo. La tarjeta de detalle de scores incluye también +/- acumulado. Se aplica de forma general a todos los campos y categorías. Se conserva YDS oculta únicamente para JR 7/8 y JR 9/10.
 
 Archivos: `index-grupal.html`, `live-view.js`, `scores-ui.js`, `ROADMAP_OVERALL.md`, `ROADMAP_A_DETALLE.md`, `CONTROL_PROYECTO_SCIRE/INVENTARIOS_V311.lock.json`.
 
