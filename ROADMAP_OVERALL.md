@@ -1,3 +1,9 @@
+## R260 · filas de tarjeta JR 7/8 y JR 9/10 · 3 diciembre 2026
+
+En la tarjeta grupal de Golf Score Card GT se oculta la fila YDS únicamente para JR 7/8 y JR 9/10 y se centra su fila +/- PAR. Las marcas y sus yardajes siguen almacenados; las demás categorías conservan su presentación. Producción y la tarjeta compartida de Mateo permanecen intactas.
+
+Archivos: `index-grupal.html`, `ROADMAP_OVERALL.md`, `ROADMAP_A_DETALLE.md`, `CONTROL_PROYECTO_SCIRE/INVENTARIOS_V311.lock.json`.
+
 ## R259 · categorías JR y presentación SCORES · 3 diciembre 2026
 
 Cambio limitado a juniors; controles y datos adultos conservados. Marcas JR12/13 y JR15/18 manuales. JR9/10 San Isidro usa Plateado con nombre JR9/10. Fuente JR7/8 pendiente; no se inventan yardas. No se modificó ni publicó sobre la tarjeta compartida de Mateo.

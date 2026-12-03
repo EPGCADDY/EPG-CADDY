@@ -1,8 +1,8 @@
 {
-  "version": "R259-LAB-RELEASE",
-  "generatedAt": "2026-12-03T01:30:26Z",
+  "version": "R260-LAB-RELEASE",
+  "generatedAt": "2026-12-03T16:21:49Z",
   "sourceFileCount": 966,
-  "sourceDigest": "6b9ed0930a7456b87e8d2dc5439541da2635f1193425f855ad3ec8d13f1c329d",
+  "sourceDigest": "fd4f72fbd5e695545a0cf9060a08897fdd2f6ba5a6f72d46c90cae8523299138",
   "outputs": [
     {
       "name": "Inventario_Golf_Score_Card_GT_OVERALL_V311.pdf",
