@@ -2420,3 +2420,5 @@ Live compartido y organizador presentan primera vuelta 1–9, segunda vuelta 10�
 Ajuste de publicación R264: marcador de APP alineado con release.json antes de reintentar el Preview. Producción intacta.
 
 Control de inventario R264: sello de fuentes actualizado antes del nuevo build de Preview. Producción sin cambios.
+
+Control de inventario R264: sello de fuentes actualizado antes del nuevo build de Preview. Producción sin cambios.

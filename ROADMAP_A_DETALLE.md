@@ -2334,3 +2334,5 @@ Archivos de esta versión:
 - Despliegue Preview: corregido el marcador APP R264 para alinear con release.json; comprobación final de Vercel en curso.
 
 - Control de inventario actualizado para el nuevo árbol R264 antes del siguiente build de Preview.
+
+- Control de inventario R264 actualizado para el nuevo árbol antes del siguiente build de Preview.
