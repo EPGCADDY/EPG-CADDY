@@ -2365,3 +2365,5 @@ API de lectura del monitor: GET managed-list habilitado bajo la sesión propieta
 - `invitation-dashboard.js`: carga del monitor y acciones de pausar, activar y renovar.
 - `invitation-monitor.html`: formulario de generación con la identidad visual de Score GT.
 - `invitation-monitor.webmanifest`: inicia la PWA en el tablero de invitaciones.
+
+- Actualización del tablero y estilo Score GT registrada en la misma revisión de fuentes.

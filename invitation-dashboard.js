@@ -7,3 +7,4 @@ async function refresh(){const err=$("#error");err.innerHTML="";try{const d=awai
 document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-filter]").forEach(x=>x.classList.remove("active"));b.classList.add("active");filter=b.dataset.filter;render()}));
 host.addEventListener("click",async e=>{const b=e.target.closest("button[data-op]");if(!b)return;try{const id=b.dataset.id,action=b.dataset.op,body={id,action};if(action==="renew")body.hours=Number(document.querySelector('[data-term="'+CSS.escape(id)+'"]').value);await api("managed-update","POST",body);await refresh()}catch(err){$("#error").className="error";$("#error").textContent=err.message}});
 refresh();
+// Mantiene filtros y controles dentro del tablero de invitaciones Score GT.
