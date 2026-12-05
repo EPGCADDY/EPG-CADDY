@@ -3,7 +3,7 @@ import {createHash} from 'node:crypto';
 import {getDatabase} from './_lib/database.js';
 import {CODE_COOKIE,codeAccessEnabled,issueEntryCode,redeemEntryCode,revokeEntryCode,readCodeSession,codeSessionCookie} from './_lib/code-access.js';
 import {ensurePersonalAccess,limitPersonalAccess} from './_lib/personal-event-access.js';
-import { createGrant, accessCookie, guestModeCookie, clearAccessCookies, requireOwner, resolveAppAccess, revokeGrant, redeemGuestToken, validateGuestToken, recordGuestFeedback, ownerFeedback, purgeExpiredAccess } from "./_lib/app-access.js";
+import { createGrant, accessCookie, guestModeCookie, clearAccessCookies, requireOwner, resolveAppAccess, revokeGrant, redeemGuestToken, validateGuestToken, recordGuestFeedback, ownerFeedback, purgeExpiredAccess, ensureAccessTable } from "./_lib/app-access.js";
 import { handleAppPreflight, isAllowedAppOrigin } from "./_lib/cors.js";
 import { noStore, readJson } from "./_lib/http.js";
 import { inviteOrigin } from "./_lib/invite-origin.js";
@@ -87,6 +87,37 @@ export default async function handler(req,res){
       if(body.role!=='player'||body.eventId)return res.status(400).json({ok:false,code:'CODE_ASSIGNMENT_INVALID'});
       const grant=await issueEntryCode(getDatabase(),{issuerId:owner.id,role:'player',displayName:body.displayName});
       return res.status(201).json({ok:true,...grant,url:inviteOrigin()+'/index-grupal.html?inicio=1'});
+    }
+    if(action==="managed-list"&&req.method==="GET"){
+      const owner=await requireOwner(req),sql=await ensureAccessTable(getDatabase());
+      const rows=await sql`SELECT g.id,g.recipient_label,g.created_at,g.expires_at,g.revoked_at,g.paused_at,g.last_used_at,g.use_count,g.max_uses,
+        (SELECT count(*)::int FROM app_managed_invitation_activity a WHERE a.grant_id=g.id AND a.occurred_at>now()-interval '24 hours') AS opens_24h,
+        (g.last_used_at>now()-interval '5 minutes') AS recently_opened
+        FROM app_access_grants g WHERE g.owner_user_id=${owner.id} AND g.managed_invitation=true ORDER BY g.created_at DESC LIMIT 500`;
+      const items=rows.map(row=>({...row,status:row.revoked_at?"revoked":row.paused_at?"paused":new Date(row.expires_at)<=new Date()?"expired":"active"}));
+      return res.status(200).json({ok:true,summary:{activeNow:items.filter(row=>row.status==="active"&&row.recently_opened).length,opens24h:items.reduce((n,row)=>n+Number(row.opens_24h||0),0)},items});
+    }
+    if(action==="managed-create"&&req.method==="POST"){
+      const owner=await requireOwner(req),body=await readJson(req,2000),label=String(body?.recipientLabel||"").trim(),hours=Number(body?.hours)||192;
+      if(!label)return res.status(400).json({ok:false,code:"RECIPIENT_REQUIRED"});
+      if(![24,96,192].includes(hours))return res.status(400).json({ok:false,code:"INVALID_TERM"});
+      const grant=await createGrant(owner,{managed:true,recipientLabel:label,hours,maxUses:10000});
+      return res.status(201).json({ok:true,id:grant.id,expiresAt:grant.expiresAt,url:`${inviteOrigin()}/invite/${encodeURIComponent(grant.token)}`});
+    }
+    if(action==="managed-update"&&req.method==="POST"){
+      const owner=await requireOwner(req),body=await readJson(req,2000),sql=await ensureAccessTable(getDatabase()),id=String(body?.id||"");
+      if(body?.operation==="pause"||body?.operation==="resume"){
+        const rows=body.operation==="pause"
+          ?await sql`UPDATE app_access_grants SET paused_at=now() WHERE id=${id} AND owner_user_id=${owner.id} AND managed_invitation=true AND revoked_at IS NULL AND expires_at>now() RETURNING id`
+          :await sql`UPDATE app_access_grants SET paused_at=NULL WHERE id=${id} AND owner_user_id=${owner.id} AND managed_invitation=true AND revoked_at IS NULL AND expires_at>now() RETURNING id`;
+        return res.status(rows.length?200:404).json({ok:!!rows.length});
+      }
+      if(body?.operation==="renew"){
+        const hours=Number(body.hours)||192;if(![24,96,192].includes(hours))return res.status(400).json({ok:false,code:"INVALID_TERM"});
+        const rows=await sql`UPDATE app_access_grants SET expires_at=now()+(${hours}||' hours')::interval,revoked_at=NULL,paused_at=NULL WHERE id=${id} AND owner_user_id=${owner.id} AND managed_invitation=true RETURNING id,expires_at`;
+        return res.status(rows.length?200:404).json({ok:!!rows.length,...(rows[0]||{})});
+      }
+      return res.status(400).json({ok:false,code:"INVALID_OPERATION"});
     }
     if(action==="create"){
       const owner=await requireOwner(req);
