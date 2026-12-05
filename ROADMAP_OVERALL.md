@@ -2442,3 +2442,5 @@ Registro de esta modificación: sello de inventarios regenerado para el monitor 
 Registro sincronizado del módulo Score GT: el sello de inventarios corresponde a los ROADMAPS y fuentes del mismo commit de Preview.
 
 Validación final: Preview del monitor revisado con controles de acceso, invitaciones y sello de inventario sincronizados.
+
+API de lectura del monitor: GET managed-list habilitado bajo la sesión propietaria; método comprobado en pruebas de publicación.
