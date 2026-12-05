@@ -2340,3 +2340,11 @@ Archivos de esta versión:
 - Revisión visible de Live R264: se corrigió la tarjeta scratch para omitir Neto y el audio JR para leer Scores y más/menos al par. Pruebas dirigidas de Live actualizadas.
 
 - Live R264: +/- acumulado sólo se muestra en hoyos con score; pruebas dirigidas actualizadas.
+
+invitation-monitor.html
+invitation-monitor.js
+invitation-monitor.webmanifest
+INVITATION_MONITOR_SCORE_GT.md
+test-managed-invitation-monitor.mjs
+
+Score GT · Monitor de invitaciones individuales: archivos funcionales api/_lib/app-access.js, api/app-access.js, invitation-monitor.html, invitation-monitor.js, invitation-monitor.webmanifest, INVITATION_MONITOR_SCORE_GT.md y test-managed-invitation-monitor.mjs. Permite generar enlaces individuales 1/4/8 días, medir aperturas recientes y en 24 horas, pausar/reactivar y renovar manteniendo el mismo token. Invitaciones LIVE existentes de 48 horas preservadas.
