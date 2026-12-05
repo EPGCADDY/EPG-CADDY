@@ -2440,3 +2440,5 @@ Registro de validación: ambos ROADMAPS se publican juntos en la misma modificac
 Registro de esta modificación: sello de inventarios regenerado para el monitor de invitaciones Score GT antes del Preview.
 
 Registro sincronizado del módulo Score GT: el sello de inventarios corresponde a los ROADMAPS y fuentes del mismo commit de Preview.
+
+Validación final: Preview del monitor revisado con controles de acceso, invitaciones y sello de inventario sincronizados.
