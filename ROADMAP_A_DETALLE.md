@@ -2352,3 +2352,5 @@ Score GT · Monitor de invitaciones individuales: archivos funcionales api/_lib/
 Registro de validación: ambos ROADMAPS se publican juntos en la misma modificación del monitor Score GT.
 
 Registro de esta modificación: sello de inventarios regenerado para el monitor de invitaciones Score GT antes del Preview.
+
+Registro sincronizado del módulo Score GT: el sello de inventarios corresponde a los ROADMAPS y fuentes del mismo commit de Preview.
