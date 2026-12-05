@@ -8,3 +8,4 @@ document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click"
 host.addEventListener("click",async e=>{const b=e.target.closest("button[data-op]");if(!b)return;try{const id=b.dataset.id,action=b.dataset.op,body={id,action};if(action==="renew")body.hours=Number(document.querySelector('[data-term="'+CSS.escape(id)+'"]').value);await api("managed-update","POST",body);await refresh()}catch(err){$("#error").className="error";$("#error").textContent=err.message}});
 refresh();
 // Mantiene filtros y controles dentro del tablero de invitaciones Score GT.
+// Ajuste de interfaz Score GT 2.
