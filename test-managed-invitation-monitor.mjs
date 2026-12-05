@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import {PGlite} from '@electric-sql/pglite';
+import {createGrant,redeemGuestToken,validateGuestToken,purgeExpiredAccess} from './api/_lib/app-access.js';
+
+const db=new PGlite();
+const sql=async(strings,...values)=>(await db.query(strings.reduce((q,p,i)=>q+(i?'$'+i:'')+p,''),values)).rows;
+const grant=await createGrant({id:'owner-monitor-test'},{managed:true,recipientLabel:'Invitado Test',hours:192,maxUses:10000},sql);
+const hours=(new Date(grant.expiresAt).getTime()-Date.now())/36e5;
+assert(hours>191&&hours<=192.1,'Managed invite supports eight days');
+let rows=await sql(['SELECT managed_invitation,recipient_label FROM app_access_grants WHERE id=',''],grant.id);
+assert.equal(rows[0].managed_invitation,true);assert.equal(rows[0].recipient_label,'Invitado Test');
+assert.equal((await redeemGuestToken(grant.token,sql)).useCount,1);
+rows=await sql(['SELECT count(*)::int n FROM app_managed_invitation_activity WHERE grant_id=',''],grant.id);
+assert.equal(rows[0].n,1,'Open event is tracked');
+await sql(['UPDATE app_access_grants SET paused_at=now() WHERE id=',''],grant.id);
+assert.equal(await validateGuestToken(grant.token,{sql}),null,'Paused invite rejects access');
+await sql(["UPDATE app_access_grants SET paused_at=NULL,expires_at=now()-interval '1 hour' WHERE id=",''],grant.id);
+await purgeExpiredAccess(sql);
+rows=await sql(['SELECT id FROM app_access_grants WHERE id=',''],grant.id);
+assert.equal(rows.length,1,'Expired managed invite remains renewable');
+await sql(["UPDATE app_access_grants SET expires_at=now()+interval '8 days' WHERE id=",''],grant.id);
+assert(await validateGuestToken(grant.token,{sql}),'Renewed token remains valid');
+console.log('PASS managed invitations: eight-day expiry, activity, pause, and renewal retention.');
+await db.close();
