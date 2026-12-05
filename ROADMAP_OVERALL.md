@@ -2426,3 +2426,11 @@ Control de inventario R264: sello de fuentes actualizado antes del nuevo build d
 Corrección confirmada en Live compartido: scratch omite Neto; audio JR pronuncia Scores y más/menos al par. Revisión dirigida lista para nuevo Preview.
 
 Live R264: +/- acumulado visible sólo para hoyos jugados. Producción sin cambios.
+
+invitation-monitor.html
+invitation-monitor.js
+invitation-monitor.webmanifest
+INVITATION_MONITOR_SCORE_GT.md
+test-managed-invitation-monitor.mjs
+
+Score GT · Monitor de invitaciones individuales: archivos funcionales api/_lib/app-access.js, api/app-access.js, invitation-monitor.html, invitation-monitor.js, invitation-monitor.webmanifest, INVITATION_MONITOR_SCORE_GT.md y test-managed-invitation-monitor.mjs. Permite generar enlaces individuales 1/4/8 días, medir aperturas recientes y en 24 horas, pausar/reactivar y renovar manteniendo el mismo token. Invitaciones LIVE existentes de 48 horas preservadas.
