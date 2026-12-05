@@ -52,7 +52,10 @@ export async function ensureAccessTable(sql=getDatabase()){
     holes_used SMALLINT NOT NULL DEFAULT 0,
     annotations_count INTEGER NOT NULL DEFAULT 0,
     current_snapshot JSONB,
-    feedback_updated_at TIMESTAMPTZ
+    feedback_updated_at TIMESTAMPTZ,
+    managed_invitation BOOLEAN NOT NULL DEFAULT false,
+    recipient_label TEXT,
+    paused_at TIMESTAMPTZ
   )`;
   await sql`ALTER TABLE app_access_grants ADD COLUMN IF NOT EXISTS opened_at TIMESTAMPTZ`;
   await sql`ALTER TABLE app_access_grants ADD COLUMN IF NOT EXISTS use_count INTEGER NOT NULL DEFAULT 0`;
@@ -63,6 +66,11 @@ export async function ensureAccessTable(sql=getDatabase()){
   await sql`ALTER TABLE app_access_grants ADD COLUMN IF NOT EXISTS annotations_count INTEGER NOT NULL DEFAULT 0`;
   await sql`ALTER TABLE app_access_grants ADD COLUMN IF NOT EXISTS current_snapshot JSONB`;
   await sql`ALTER TABLE app_access_grants ADD COLUMN IF NOT EXISTS feedback_updated_at TIMESTAMPTZ`;
+  await sql`ALTER TABLE app_access_grants ADD COLUMN IF NOT EXISTS managed_invitation BOOLEAN NOT NULL DEFAULT false`;
+  await sql`ALTER TABLE app_access_grants ADD COLUMN IF NOT EXISTS recipient_label TEXT`;
+  await sql`ALTER TABLE app_access_grants ADD COLUMN IF NOT EXISTS paused_at TIMESTAMPTZ`;
+  await sql`CREATE TABLE IF NOT EXISTS app_managed_invitation_activity (id BIGSERIAL PRIMARY KEY,grant_id UUID NOT NULL REFERENCES app_access_grants(id) ON DELETE CASCADE,occurred_at TIMESTAMPTZ NOT NULL DEFAULT now())`;
+  await sql`CREATE INDEX IF NOT EXISTS app_managed_invitation_activity_recent_idx ON app_managed_invitation_activity(grant_id,occurred_at DESC)`;
   await sql`CREATE TABLE IF NOT EXISTS app_access_guest_groups (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     grant_id UUID NOT NULL REFERENCES app_access_grants(id) ON DELETE CASCADE,
@@ -81,15 +89,15 @@ export async function ensureAccessTable(sql=getDatabase()){
 
 export async function purgeExpiredAccess(sql=getDatabase()){
   await ensureAccessTable(sql);
-  await sql`DELETE FROM app_access_grants WHERE expires_at<=now()`;
+  await sql`DELETE FROM app_access_grants WHERE expires_at<=now() AND managed_invitation=false`;
 }
 
 export async function createGrant(owner,options={},database=getDatabase()){
   const sql=await ensureAccessTable(database);await purgeExpiredAccess(sql);
   const token=newAccessToken(),hash=tokenHash(token);
-  const hours=Math.max(1,Math.min(48,Number(options.hours)||48)),maxUses=Math.max(1,Math.min(25,Number(options.maxUses)||5));
-  const rows=await sql`INSERT INTO app_access_grants (token_hash,owner_user_id,expires_at,max_uses)
-    VALUES (${hash},${owner.id},now()+(${hours}||' hours')::interval,${maxUses}) RETURNING id,expires_at,max_uses`;
+  const managed=options.managed===true,hours=Math.max(1,Math.min(managed?192:48,Number(options.hours)||48)),maxUses=Math.max(1,Math.min(managed?10000:25,Number(options.maxUses)||(managed?10000:5))),label=String(options.recipientLabel||'').trim().slice(0,100);
+  const rows=await sql`INSERT INTO app_access_grants (token_hash,owner_user_id,expires_at,max_uses,managed_invitation,recipient_label)
+    VALUES (${hash},${owner.id},now()+(${hours}||' hours')::interval,${maxUses},${managed},${label||null}) RETURNING id,expires_at,max_uses`;
   return{id:rows[0].id,token,expiresAt:rows[0].expires_at,maxUses:rows[0].max_uses};
 }
 
@@ -97,8 +105,9 @@ export async function validateGuestToken(token,{touch=false,sql:database=null}={
   if(!TOKEN_PATTERN.test(String(token||"")))return null;
   const sql=await ensureAccessTable(database||getDatabase()),hash=tokenHash(token);
   const rows=touch
-    ?await sql`UPDATE app_access_grants SET last_used_at=now(),opened_at=COALESCE(opened_at,now()),use_count=LEAST(use_count+1,max_uses) WHERE token_hash=${hash} AND revoked_at IS NULL AND expires_at>now() RETURNING id,expires_at,use_count,max_uses`
-    :await sql`SELECT id,expires_at,use_count,max_uses FROM app_access_grants WHERE token_hash=${hash} AND revoked_at IS NULL AND expires_at>now() LIMIT 1`;
+    ?await sql`UPDATE app_access_grants SET last_used_at=now(),opened_at=COALESCE(opened_at,now()),use_count=LEAST(use_count+1,max_uses) WHERE token_hash=${hash} AND revoked_at IS NULL AND paused_at IS NULL AND expires_at>now() RETURNING id,expires_at,use_count,max_uses`
+    :await sql`SELECT id,expires_at,use_count,max_uses FROM app_access_grants WHERE token_hash=${hash} AND revoked_at IS NULL AND paused_at IS NULL AND expires_at>now() LIMIT 1`;
+  if(rows[0]?.id)await sql`INSERT INTO app_managed_invitation_activity (grant_id) SELECT id FROM app_access_grants WHERE id=${rows[0].id} AND managed_invitation=true`;
   return rows[0]?{id:rows[0].id,expiresAt:rows[0].expires_at,useCount:rows[0].use_count,maxUses:rows[0].max_uses}:null;
 }
 
@@ -106,8 +115,9 @@ export async function redeemGuestToken(token,sql=getDatabase()){
   if(!TOKEN_PATTERN.test(String(token||"")))return null;
   await ensureAccessTable(sql);const hash=tokenHash(token);
   const rows=await sql`UPDATE app_access_grants SET last_used_at=now(),opened_at=COALESCE(opened_at,now()),use_count=use_count+1
-    WHERE token_hash=${hash} AND revoked_at IS NULL AND expires_at>now() AND use_count<max_uses
+    WHERE token_hash=${hash} AND revoked_at IS NULL AND paused_at IS NULL AND expires_at>now() AND use_count<max_uses
     RETURNING id,expires_at,use_count,max_uses`;
+  if(rows[0]?.id)await sql`INSERT INTO app_managed_invitation_activity (grant_id) SELECT id FROM app_access_grants WHERE id=${rows[0].id} AND managed_invitation=true`;
   return rows[0]?{id:rows[0].id,expiresAt:rows[0].expires_at,useCount:rows[0].use_count,maxUses:rows[0].max_uses}:null;
 }
 
@@ -154,7 +164,7 @@ export async function recordGuestFeedback(token,input={},database=getDatabase())
     holes_used=GREATEST(holes_used,${holes}),annotations_count=GREATEST(annotations_count,${annotations}),
     current_snapshot=COALESCE(${snapshot?JSON.stringify(snapshot):null}::jsonb,current_snapshot),
     feedback_updated_at=now()
-    WHERE token_hash=${hash} AND revoked_at IS NULL AND expires_at>now() RETURNING id`;
+    WHERE token_hash=${hash} AND revoked_at IS NULL AND paused_at IS NULL AND expires_at>now() RETURNING id`;
   if(!rows[0])return false;
   await sql`INSERT INTO app_access_guest_groups (grant_id,group_key,modality,player_count,holes_used,annotations_count,current_snapshot,updated_at)
     VALUES (${rows[0].id}::uuid,${groupKey},${modality},${players},${holes},${annotations},${snapshot?JSON.stringify(snapshot):null}::jsonb,now())
