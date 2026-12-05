@@ -2370,3 +2370,4 @@ API de lectura del monitor: GET managed-list habilitado bajo la sesión propieta
 - Confirmación de interfaz: paleta verde neón, tipografía y tamaños móviles Score GT.
 - Acceso del propietario integrado al inicio de sesión existente de Score GT; control de invitaciones sigue limitado a la cuenta propietaria.
 - Revisión de propietario: el panel ofrece inicio de sesión existente y conserva autorización exclusiva de propietario.
+- Inventario recalculado tras integrar el acceso propietario en el tablero Score GT.
