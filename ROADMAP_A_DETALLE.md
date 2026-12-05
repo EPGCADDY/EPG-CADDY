@@ -2358,3 +2358,10 @@ Registro sincronizado del módulo Score GT: el sello de inventarios corresponde 
 Validación final: Preview del monitor revisado con controles de acceso, invitaciones y sello de inventario sincronizados.
 
 API de lectura del monitor: GET managed-list habilitado bajo la sesión propietaria; método comprobado en pruebas de publicación.
+
+
+## Score GT · Tablero de invitaciones
+- `invitation-dashboard.html`: tablero principal, filtros y vista de acciones por invitación.
+- `invitation-dashboard.js`: carga del monitor y acciones de pausar, activar y renovar.
+- `invitation-monitor.html`: formulario de generación con la identidad visual de Score GT.
+- `invitation-monitor.webmanifest`: inicia la PWA en el tablero de invitaciones.
