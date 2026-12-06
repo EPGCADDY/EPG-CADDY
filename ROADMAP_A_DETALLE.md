@@ -2371,3 +2371,10 @@ API de lectura del monitor: GET managed-list habilitado bajo la sesión propieta
 - Acceso del propietario integrado al inicio de sesión existente de Score GT; control de invitaciones sigue limitado a la cuenta propietaria.
 - Revisión de propietario: el panel ofrece inicio de sesión existente y conserva autorización exclusiva de propietario.
 - Inventario recalculado tras integrar el acceso propietario en el tablero Score GT.
+
+
+## Score GT · ícono de pantalla de inicio del tablero de invitaciones
+
+- invitation-monitor.webmanifest declara el logotipo oficial assets/logo.png como icono PWA 1024×1024; la instalación abre invitation-dashboard.html.
+- invitation-dashboard.html e invitation-monitor.html incluyen apple-touch-icon para iPhone/iPad al añadir el enlace a Inicio.
+- Publicación prevista únicamente como Preview de LAB; Producción queda intacta.
