@@ -2484,3 +2484,7 @@ Se regeneró `CONTROL_PROYECTO_SCIRE/INVENTARIOS_V311.lock.json` con el contenid
 ### 2026-12-06 · ACTUALIZAR permanente en el panel
 El panel de invitaciones conserva el botón ACTUALIZAR verde neón parpadeante incluso cuando la versión ya está al día. Al tocarlo, vuelve a solicitar el shell aprobado y regresa al panel. En las demás rutas el botón sigue apareciendo solo cuando hay una versión pendiente.
 Archivos: app-update.js, invitation-dashboard.html, service-worker.js, index-grupal.html y release.json.
+
+### 2026-12-06 · Botón visible desde la apertura del tablero
+El control ACTUALIZAR está escrito en invitation-dashboard.html y parpadea desde el primer render, sin esperar inserción dinámica. app-update.js enlaza el botón al flujo de actualización y conserva el retorno al tablero; recargar la página es el respaldo si el script no se ejecuta. La versión R267 se anuncia en release.json y en el shell.
+Archivos: invitation-dashboard.html, app-update.js, index-grupal.html y release.json.
