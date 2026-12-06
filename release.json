@@ -1,8 +1,8 @@
 {
-  "release": "20261206-R265",
-  "label": "R265",
-  "published": "2026-12-03",
-  "version": "R265-INVITATION-LIVE-SHARE-COUNT-UPDATE-CONTROL",
-  "generatedAt": "2026-12-06T18:36:00.000Z",
+  "release": "20261206-R266",
+  "label": "R266",
+  "published": "2026-12-06",
+  "version": "R266-INVITATION-DASHBOARD-PERSISTENT-UPDATE",
+  "generatedAt": "2026-12-06T19:43:41.901Z",
   "candidate": true
 }
