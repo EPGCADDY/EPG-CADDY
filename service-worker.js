@@ -2,9 +2,9 @@
 
 const CACHE_NAME="gscg-mobile-v363-recorded-mobile-behavior-v364-explicit-new-round-entry-v365-active-round-recovery-v366-principal-entry-recovery-v367-universal-voice-in-place-v368-canonical-home-entry-v371-r196-whatsapp-card-caption-v374-r200-stableford-gross-points-r199-tournament-join-v408-r236-menu-tap-restore-r242-guest48h-live-only";
 // Preserves the approved v407-r18-live-points-header behavior in this successor cache.
-const ACTIVE_CACHE_NAME=`${CACHE_NAME}-active-r264-cumulative-live`;
-const APPROVED_CACHE_NAME=`${CACHE_NAME}-approved-r264-cumulative-live`;
-const RELEASE_FALLBACK="20261203-R264";
+const ACTIVE_CACHE_NAME=`${CACHE_NAME}-active-r265-invitation-update`;
+const APPROVED_CACHE_NAME=`${CACHE_NAME}-approved-r265-invitation-update`;
+const RELEASE_FALLBACK="20261206-R265";
 let RELEASE=RELEASE_FALLBACK;
 const UPDATE_DIAGNOSTICS={stage:"boot",resources:{}};
 async function fetchPublishedRelease(){
@@ -172,7 +172,7 @@ async function manualAppNavigation(request){
     if(!await refreshShell())return approvedNavigationWithManualUpdate(request);
     await promoteCandidate();
     const returnTo=url.searchParams.get("update_return");
-    if(returnTo){try{const destination=new URL(returnTo,url.origin);if(destination.origin===url.origin&&destination.pathname==="/event-administration.html")return Response.redirect(destination.href,303)}catch{}}
+    if(returnTo){try{const destination=new URL(returnTo,url.origin);if(destination.origin===url.origin&&destination.pathname==="/event-administration.html"||destination.pathname==="/invitation-dashboard.html")return Response.redirect(destination.href,303)}catch{}}
     return await caches.match(OFFLINE_ENTRY,{cacheName:APPROVED_CACHE_NAME})||networkFirst(request);
   }
   await ensureApprovedShell();

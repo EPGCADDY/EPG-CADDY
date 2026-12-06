@@ -2378,3 +2378,16 @@ API de lectura del monitor: GET managed-list habilitado bajo la sesión propieta
 - invitation-monitor.webmanifest declara el logotipo oficial assets/logo.png como icono PWA 1024×1024; la instalación abre invitation-dashboard.html.
 - invitation-dashboard.html e invitation-monitor.html incluyen apple-touch-icon para iPhone/iPad al añadir el enlace a Inicio.
 - Publicación prevista únicamente como Preview de LAB; Producción queda intacta.
+
+
+### 2026-12-06 · Conteo de Live compartidos por invitación (Score GT)
+Alcance puntual: el jugador invitado conserva el botón Live existente. Cada vez que completa un compartir nativo o copiar enlace, la API registra un evento en la invitación activa; el tablero del propietario muestra el total por invitación. No se solicitan ni guardan nombres de destinatarios. Se conserva el flujo de compartir actual.
+Archivos funcionales: `api/_lib/app-access.js` (columna live_shares_count); `api/app-access.js` (registro autenticado del evento y lectura del total); `live-control.js` (registro tras compartir/copiado exitoso); `invitation-dashboard.js` (visualización del total). Rama `codex/scoregt-live-share-count-20261206`. El enlace vigente no se cambia hasta verificar el Preview.
+
+
+Registro de versión atómica: el conteo Live por invitación y ambos ROADMAPS forman una sola modificación en el commit RGT-LIVE-SHARE-20261206.
+
+
+### 2026-12-06 · ACTUALIZAR visible para tablero instalado
+El tablero de invitaciones carga el mecanismo de entrega existente. Cuando release.json anuncia una versión distinta de la aprobada, aparece ACTUALIZAR en verde neón, parpadeante; al tocarlo instala el shell aprobado y devuelve al tablero de invitaciones. El mismo enlace PWA de la rama se conserva entre despliegues; no se solicita instalar otro acceso para cada versión.
+Archivos directos: invitation-dashboard.html, app-update.js, service-worker.js, index-grupal.html y release.json. La ruta de retorno /invitation-dashboard.html queda limitada al mismo origen y admitida por el Service Worker.

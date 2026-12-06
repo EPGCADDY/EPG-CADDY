@@ -88,9 +88,18 @@ export default async function handler(req,res){
       const grant=await issueEntryCode(getDatabase(),{issuerId:owner.id,role:'player',displayName:body.displayName});
       return res.status(201).json({ok:true,...grant,url:inviteOrigin()+'/index-grupal.html?inicio=1'});
     }
+    if(action==="record-live-share"&&req.method==="POST"){
+      const access=await resolveAppAccess(req);
+      if(!access.ok||access.role!=="guest"||!access.grant?.id)return res.status(403).json({ok:false,code:"GUEST_REQUIRED"});
+      const sql=await ensureAccessTable(getDatabase());
+      const rows=await sql`UPDATE app_access_grants SET live_shares_count=live_shares_count+1
+        WHERE id=${access.grant.id} AND managed_invitation=true AND revoked_at IS NULL AND paused_at IS NULL AND expires_at>now()
+        RETURNING live_shares_count`;
+      return res.status(rows.length?200:403).json({ok:!!rows.length,liveSharesCount:Number(rows[0]?.live_shares_count||0)});
+    }
     if(action==="managed-list"&&req.method==="GET"){
       const owner=await requireOwner(req),sql=await ensureAccessTable(getDatabase());
-      const rows=await sql`SELECT g.id,g.recipient_label,g.created_at,g.expires_at,g.revoked_at,g.paused_at,g.last_used_at,g.use_count,g.max_uses,
+      const rows=await sql`SELECT g.id,g.recipient_label,g.created_at,g.expires_at,g.revoked_at,g.paused_at,g.last_used_at,g.use_count,g.max_uses,g.live_shares_count,
         (SELECT count(*)::int FROM app_managed_invitation_activity a WHERE a.grant_id=g.id AND a.occurred_at>now()-interval '24 hours') AS opens_24h,
         (g.last_used_at>now()-interval '5 minutes') AS recently_opened
         FROM app_access_grants g WHERE g.owner_user_id=${owner.id} AND g.managed_invitation=true ORDER BY g.created_at DESC LIMIT 500`;

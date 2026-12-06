@@ -55,6 +55,7 @@ export async function ensureAccessTable(sql=getDatabase()){
     feedback_updated_at TIMESTAMPTZ,
     managed_invitation BOOLEAN NOT NULL DEFAULT false,
     recipient_label TEXT,
+    live_shares_count INTEGER NOT NULL DEFAULT 0,
     paused_at TIMESTAMPTZ
   )`;
   await sql`ALTER TABLE app_access_grants ADD COLUMN IF NOT EXISTS opened_at TIMESTAMPTZ`;
@@ -68,6 +69,7 @@ export async function ensureAccessTable(sql=getDatabase()){
   await sql`ALTER TABLE app_access_grants ADD COLUMN IF NOT EXISTS feedback_updated_at TIMESTAMPTZ`;
   await sql`ALTER TABLE app_access_grants ADD COLUMN IF NOT EXISTS managed_invitation BOOLEAN NOT NULL DEFAULT false`;
   await sql`ALTER TABLE app_access_grants ADD COLUMN IF NOT EXISTS recipient_label TEXT`;
+  await sql`ALTER TABLE app_access_grants ADD COLUMN IF NOT EXISTS live_shares_count INTEGER NOT NULL DEFAULT 0`;
   await sql`ALTER TABLE app_access_grants ADD COLUMN IF NOT EXISTS paused_at TIMESTAMPTZ`;
   await sql`CREATE TABLE IF NOT EXISTS app_managed_invitation_activity (
     id BIGSERIAL PRIMARY KEY,
