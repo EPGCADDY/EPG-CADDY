@@ -1,18 +1,18 @@
 {
   "version": "R265-LAB-RELEASE",
-  "generatedAt": "2026-12-06T19:11:32Z",
+  "generatedAt": "2026-12-06T19:39:29Z",
   "sourceFileCount": 973,
-  "sourceDigest": "bc1eb7f3a88ccb91cd67eb6f1220feea25d88b33cadfb50e40a44370cac476b1",
+  "sourceDigest": "9e8291cf4584e657daa71dbba67df555e91206ec24834753a7f6add274abf2f6",
   "outputs": [
     {
       "name": "Inventario_Golf_Score_Card_GT_OVERALL_V311.pdf",
-      "size": 310675,
-      "sha256": "b2ad51a26746af45c2e9c0d7a9f51e650c794f838377db38fd53d9126f875c95"
+      "size": 310959,
+      "sha256": "78bab33703edacc47bad2f26499e30d3b8d48ee22d331c96105437735b077fda"
     },
     {
       "name": "Inventario_Golf_Score_Card_GT_A_DETALLE_V311.pdf",
-      "size": 315054,
-      "sha256": "23d3383ad4fa27d53db1b4247f7d846b6e3bc857d62cb9c889556652551103a0"
+      "size": 315274,
+      "sha256": "99cda0a6ffa5509ff9de1d32a165799dfa33953ae2a98e0bf8dc4eba8263409d"
     },
     {
       "name": "Inventario_Golf_Score_Card_GT_POR_IMAGENES_Y_RUBROS_V311.pdf",

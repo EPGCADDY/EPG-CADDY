@@ -2480,3 +2480,7 @@ Archivos directos: invitation-dashboard.html, app-update.js, service-worker.js, 
 
 ### 2026-12-06 · Sello de versión R265
 Se regeneró `CONTROL_PROYECTO_SCIRE/INVENTARIOS_V311.lock.json` con el contenido de los archivos de R265 para que la publicación de Preview valide exactamente el mismo árbol de fuentes. Sin cambios de comportamiento.
+
+### 2026-12-06 · ACTUALIZAR permanente en el panel
+El panel de invitaciones conserva el botón ACTUALIZAR verde neón parpadeante incluso cuando la versión ya está al día. Al tocarlo, vuelve a solicitar el shell aprobado y regresa al panel. En las demás rutas el botón sigue apareciendo solo cuando hay una versión pendiente.
+Archivos: app-update.js, invitation-dashboard.html, service-worker.js, release.json.
